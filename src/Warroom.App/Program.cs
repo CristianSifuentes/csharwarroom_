@@ -13,7 +13,29 @@ IEnumerable<int> Numbers(int param1)
     //return null;
 }
 
+
+
+// el codigo dentro del iterador  no corre al llamada Numbers
+//, sino cuando el foreach empieza a pedir valores.
+
 foreach (var number in Numbers(10))
 {
+    // El cuerpo del metodo no recorre al llamarlo, avanza paso a paso en cada MoveNext() del foreach, hasta que se acaben los elementos.
     Console.WriteLine("number: " + number);
+}
+
+
+/*
+Esta instrucción nos permite devolver elementos uno por uno sin tener que cargar toda la colección en memoria. Esto se conoce como "iteración perezosa" o "lazy loading", ya que los elementos solo se generan cuando los necesitamos.
+*/
+/*Pausan la ejecución del iterador hasta que se solicite el siguiente elemento*/
+
+
+//Todo el bucle corre al invocar el método, incluso si nunca recorres el resultado.
+
+NumberGenerator generator = new NumberGenerator();
+List<int> numbers = generator.GetNumbers(10);
+foreach (var number in numbers)
+{
+    Console.WriteLine("number from GetNumbers: " + number);
 }
