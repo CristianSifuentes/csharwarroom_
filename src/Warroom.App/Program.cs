@@ -18,11 +18,11 @@ IEnumerable<int> Numbers(int param1)
 // el codigo dentro del iterador  no corre al llamada Numbers
 //, sino cuando el foreach empieza a pedir valores.
 
-foreach (var number in Numbers(10))
-{
-    // El cuerpo del metodo no recorre al llamarlo, avanza paso a paso en cada MoveNext() del foreach, hasta que se acaben los elementos.
-    Console.WriteLine("number: " + number);
-}
+// foreach (var number in Numbers(10))
+// {
+//     // El cuerpo del metodo no recorre al llamarlo, avanza paso a paso en cada MoveNext() del foreach, hasta que se acaben los elementos.
+//     Console.WriteLine("number: " + number);
+// }
 
 
 /*
@@ -35,10 +35,10 @@ Esta instrucción nos permite devolver elementos uno por uno sin tener que carga
 
 NumberGenerator generator = new NumberGenerator();
 List<int> numbers = generator.GetNumbers(10);
-foreach (var number in numbers)
-{
-    Console.WriteLine("number from GetNumbers: " + number);
-}
+// foreach (var number in numbers)
+// {
+//     Console.WriteLine("number from GetNumbers: " + number);
+// }
 
 // Perezoso vs materializado: 
 //La diferencia principal entre 
@@ -50,3 +50,20 @@ foreach (var number in numbers)
 // los elementos se generan bajo demanda,
 //  mientras que con List, todos los elementos se crean 
 // y almacenan en memoria de una vez.
+
+
+var service = new StreamService();
+int [] ids = new [] { 1, -5, 2, 3, 4 };
+
+
+var primerosDos 
+= service.StreamResults(ids)
+    .Where(id => id > 0)
+    .Take(2);
+
+
+
+foreach (var id in primerosDos)
+{
+    Console.WriteLine("id: " + id);
+}
