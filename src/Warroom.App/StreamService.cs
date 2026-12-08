@@ -9,4 +9,15 @@ public class StreamService
         }
     }   
 
+    public IList<T> GetResults<T>(IEnumerable<T> ids)
+    {
+        var results = new List<T>();
+        foreach (var id in ids)
+        {
+            // Simulate some processing or data retrieval
+            results.Add(id);
+        }
+        return results;
+    }
+
 }

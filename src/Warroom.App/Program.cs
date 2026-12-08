@@ -53,7 +53,7 @@ List<int> numbers = generator.GetNumbers(10);
 
 
 var service = new StreamService();
-int [] ids = new [] { 1, -5, 2, 3, 4 };
+int [] ids = new [] { 1, -5, 2, 3, 4};
 
 
 var primerosDos 
@@ -67,3 +67,16 @@ foreach (var id in primerosDos)
 {
     Console.WriteLine("id: " + id);
 }
+
+var todos
+= service.GetResults(ids)
+    .Where(id => id > 0);
+   
+
+foreach (var id in todos)
+{
+    Console.WriteLine("id: " + id);
+}
+
+
+
