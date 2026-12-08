@@ -39,3 +39,14 @@ foreach (var number in numbers)
 {
     Console.WriteLine("number from GetNumbers: " + number);
 }
+
+// Perezoso vs materializado: 
+//La diferencia principal entre 
+// IEnumerable y List es que IEnumerable 
+// permite la iteración perezosa, 
+// mientras que List almacena 
+// todos los elementos en memoria. 
+// Esto significa que con IEnumerable, 
+// los elementos se generan bajo demanda,
+//  mientras que con List, todos los elementos se crean 
+// y almacenan en memoria de una vez.
