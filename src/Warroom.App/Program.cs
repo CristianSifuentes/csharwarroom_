@@ -53,24 +53,34 @@ List<int> numbers = generator.GetNumbers(10);
 
 
 var service = new StreamService();
-int [] ids = new [] { 1, -5, 2, 3, 4};
+int [] ids = new [] { 1, -5, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 , 21, 22, 23, 24, 25, 26, 27, 28, 29, 30 , 31, 32, 33, 34, 35, 36, 37, 38, 39, 40 , 41, 42, 43, 44, 45, 46, 47, 48, 49, 50 ,51 ,52 ,53 ,54 ,55 ,56 ,57 ,58 ,59 ,60 ,61 ,62 ,63 ,64 ,65 ,66 ,67 ,68 ,69 ,70 ,};
 
 
-var primerosDos 
-= service.StreamResults(ids)
-    .Where(id => id > 0)
-    .Take(2);
+var x = service.StreamResults(ids, id => new Persona { Id = id, Nombre = $"Persona {id}" });
 
-
-
-foreach (var id in primerosDos)
+foreach (var result in x)
 {
-    Console.WriteLine("id: " + id);
+    Console.WriteLine("result: " + result.Response?.Nombre);
 }
+    // .Where(result => result.Success && result.Response != null)
+    // .Select(result => result.Response!)
+    // .Take(2);
+
+// var primerosDos 
+// = service.StreamResults(ids,)
+//     .Where(id => id > 0)
+//     .Take(2);
+
+
+
+// foreach (var id in primerosDos)
+// {
+//     Console.WriteLine("primerosDos id: " + id);
+// }
 
 var todos
 = service.GetResults(ids)
-    .Where(id => id > 0);
+    .Where(id => id > 0).Take(2);
    
 
 foreach (var id in todos)
