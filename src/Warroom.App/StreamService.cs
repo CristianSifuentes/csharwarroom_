@@ -22,7 +22,17 @@ public class StreamService
         {
             var result = new OperationResult<T>();
             // Simulate some processing or data retrieval
+
+
+            if (id <= 0)
+            {
+                result.AddMessage($"Invalid ID: {id}");
+                yield return result;
+                continue;
+            }
+            result.SetSuccessResponse(resolver(id));
             yield return result;
+       
         }
     }   
 
