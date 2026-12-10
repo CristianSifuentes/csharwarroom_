@@ -90,3 +90,21 @@ foreach (var id in todos)
 
 
 
+var taks = 
+new PriorityQueue<string, int>();
+
+taks.Enqueue("Muy baja prioridad", 5);
+taks.Enqueue("Muy baja prioridad x2", 5);
+taks.Enqueue("Tarea normal", 2);
+taks.Enqueue("Baja prioridad", 3);
+taks.Enqueue("Urgente", 1);
+
+
+Console.WriteLine($"Siguiente tarea en realizar: {taks.Peek()}\n");
+
+while(taks.Count > 0)
+{
+    string task = 
+       taks.Dequeue();
+         Console.WriteLine($"Atendiendo la tarea: {task}");
+}
