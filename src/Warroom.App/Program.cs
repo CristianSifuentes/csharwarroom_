@@ -108,3 +108,13 @@ while(taks.Count > 0)
        taks.Dequeue();
          Console.WriteLine($"Atendiendo la tarea: {task}");
 }
+
+
+var add = (int x, int y) => x + y;
+
+static int Add(int x, int y)
+{
+    return x + y;
+}
+
+Console.WriteLine($"add(2, 3) = {Add(2, 3)}");
