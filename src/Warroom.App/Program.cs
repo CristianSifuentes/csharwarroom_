@@ -93,6 +93,12 @@ foreach (var id in todos)
 var taks = 
 new PriorityQueue<string, int>();
 
+var pq = 
+ new PriorityQueue<string, int>(
+   comparer: Comparer<int>.Create((a, b) => b.CompareTo(a))
+
+ );
+
 taks.Enqueue("Muy baja prioridad", 5);
 taks.Enqueue("Muy baja prioridad x2", 5);
 taks.Enqueue("Tarea normal", 2);
@@ -108,3 +114,13 @@ while(taks.Count > 0)
        taks.Dequeue();
          Console.WriteLine($"Atendiendo la tarea: {task}");
 }
+
+
+var add = (int x, int y) => x + y;
+
+static int Add(int x, int y)
+{
+    return x + y;
+}
+
+Console.WriteLine($"add(2, 3) = {Add(2, 3)}");
