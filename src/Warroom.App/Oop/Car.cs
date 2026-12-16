@@ -20,7 +20,7 @@ public class Car: Vehicle, Iinsurable
             
             return precioNormal * 0.20m;
         }
-        return precioNormal;;
+        return precioNormal;
     }
 
     public decimal CostoSeguro()

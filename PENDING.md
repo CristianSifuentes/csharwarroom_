@@ -6,7 +6,7 @@ Lo que falta en cada tema de [INTERVIEW.md](INTERVIEW.md). Se actualiza después
 - 🔴 bug (el código hace algo incorrecto) · 🟡 mejora o concepto · 🟢 estilo
 - Cuando un tema quede en cero pendientes, palomea **Implementado** en la tabla "Mi progreso" de INTERVIEW.md.
 
-**Última revisión:** 2026-12-15 · rama `features/oop` · commit `76c4224` + cambios locales en `Car.cs`
+**Última revisión:** 2026-12-16 · rama `features/oop` · commit `215498f` + cambios locales en `Car.cs`, `Vehicle.cs` y `Program.cs`
 
 ---
 
@@ -14,7 +14,7 @@ Lo que falta en cada tema de [INTERVIEW.md](INTERVIEW.md). Se actualiza después
 
 | # | Tema | Rama | Estado | Pendientes |
 |---|---|---|:---:|:---:|
-| 1 | OOP en C# | `features/oop` | 🟡 en curso (7.5/10) | 9 |
+| 1 | OOP en C# | `features/oop` | 🟡 en curso (8/10) | 8 |
 | 2 | Interface vs Abstract Class | `features/oop` (mismo código) | 🟡 parcial | 2 |
 | 20 | Virtual vs Override | `features/oop` | 🟡 parcial | 2 |
 | 5 | SOLID (Liskov) | `features/oop` | 🔴 violación detectada | 1 |
@@ -29,16 +29,16 @@ Lo que falta en cada tema de [INTERVIEW.md](INTERVIEW.md). Se actualiza después
 - [ ] **Bug 3, `Modelo` duplicado** (`Oop/Car.cs`, líneas 7–8). `Car` oculta el `Modelo` de `Vehicle` con un `set` público, lo que dispara el warning **CS0108** y rompe el encapsulamiento.
   - **Qué hacer:** borrar las dos líneas. No agregar `new`.
   - **Verificación:** la build sale sin warnings y `car.Modelo = "x"` ya no compila.
-- [ ] **Bug A, pattern matching sobre la lista** (`Program.cs`). `if (vehicles is Iinsurable a)` pregunta a la lista, no al elemento, así que nunca es verdadero.
-  - **Qué hacer:** usar la variable del `foreach`.
-  - **Verificación:** se imprime el seguro **solo** del carro.
+- [x] **Bug A, pattern matching sobre la lista**: resuelto. Ahora se usa `o is Iinsurable a` y solo el carro entra al `if`.
+  - [ ] **Detalle pendiente:** `Console.WriteLine("texto patter matching: ", a.CostoSeguro())` no tiene el marcador `{0}`, así que el valor se descarta. Agregar `{0}` o usar `$"...{a.CostoSeguro()}"`.
+  - [ ] Borrar la línea temporal de diagnóstico (`vechicle es: ... | o es: ...`).
 - [ ] **Bug B, sobrecarga `abstract` que rompe Liskov** (`Oop/Vehicle.cs` línea 5 y `Oop/Moto.cs` líneas 18–21). La sobrecarga obliga a `Moto` a lanzar `NotImplementedException`.
   - **Qué hacer:**
     1. quitar el `abstract` de la sobrecarga en `Vehicle`;
     2. quitar el método de `Moto`;
     3. en `Car`, dejarlo sin `override`, como sobrecarga pura.
   - **Alternativa:** hacerlo `virtual` en `Vehicle` con un comportamiento por defecto.
-- [ ] **Bug C, descuento invertido** (`Oop/Car.cs`, línea 21). `precioNormal * 0.20m` cobra el 20 % en lugar de descontarlo. Además, la línea 23 tiene un `;;`.
+- [ ] **Bug C, descuento invertido** (`Oop/Car.cs`, línea 21). `precioNormal * 0.20m` cobra el 20 % en lugar de descontarlo. *(El `;;` ya se corrigió ✅.)*
   - **Verificación:** 10 días con descuento debe dar 4000, no 1000.
 
 ### Mejoras 🟡
@@ -46,7 +46,10 @@ Lo que falta en cada tema de [INTERVIEW.md](INTERVIEW.md). Se actualiza después
   - **Qué hacer:** combinar tu texto con `base.Describir()` mediante interpolación, para **extender** en lugar de reemplazar.
 - [ ] **Excepción genérica** (`Vehicle.cs`, línea 18). Cambiar `throw new Exception(...)` por `ArgumentOutOfRangeException`. Ver la pregunta 10.
 - [ ] **`else` sobrante** (`Vehicle.cs`, línea 19). Después de un `throw` no hace falta (guard clause). Usar `_kilometraje += km;`.
-- [ ] **Validación del constructor** (`Vehicle.cs`, líneas 24–26). Cambiar `IsNullOrEmpty` por `IsNullOrWhiteSpace` y el mensaje `"Error"` por uno claro con `nameof(modelo)`.
+- [ ] **Validación del constructor** (`Vehicle.cs`, líneas 15–17). Ya usa `IsNullOrWhiteSpace` ✅, pero lanza `ArgumentOutOfRangeException("error")`. Hay dos problemas:
+  - **Excepción equivocada:** un modelo vacío es *inválido*, no está *fuera de rango*. Corresponde `ArgumentException`.
+  - **Parámetro equivocado:** en `ArgumentOutOfRangeException`, el primer parámetro es el **nombre del parámetro**, no el mensaje.
+  - **Forma moderna:** `ArgumentException.ThrowIfNullOrWhiteSpace(modelo);` (y en `Recorrer`, `ArgumentOutOfRangeException.ThrowIfNegativeOrZero(km);`).
 - [ ] **Probar `Recorrer`** en `Program.cs`: `vehicles[0].Recorrer(120);` y luego imprimir `Kilometraje`.
 
 ### Estilo 🟢
@@ -65,6 +68,8 @@ Lo que falta en cada tema de [INTERVIEW.md](INTERVIEW.md). Se actualiza después
 - [x] `List<Vehicle>` polimórfica: el mismo `CacularTarifa(10)` da 5000 o 3000.
 - [x] La interfaz `Iinsurable` la implementa solo `Car`.
 - [x] Probaste que `new Vehicle()` no compila (código comentado en `Program.cs`).
+- [x] Diagnóstico con `GetType()`: `vehicles` siempre es `List`1`, y `o` es `Car` o `Moto` según la vuelta.
+- [x] Pattern matching `o is Iinsurable a` aplicado al elemento (bug A).
 
 ### Salida esperada al terminar
 ```

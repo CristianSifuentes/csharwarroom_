@@ -10,22 +10,21 @@ public abstract class Vehicle
     private int _kilometraje;
     public int Kilometraje => _kilometraje;
 
-    
-
-
-    public void Recorrer(int km)
-    {
-        if(km<= 0) throw new Exception("km no puede ser menor o igual a cero");
-        else _kilometraje = Kilometraje + km;
-    }
-
     protected Vehicle(string modelo)
     {
-        if (string.IsNullOrEmpty(modelo))
+        if (string.IsNullOrWhiteSpace(modelo))
         {
-            throw new ArgumentException("Error");
+            throw new ArgumentNullException("error");
         }
         Modelo = modelo;
 
     }
+
+    public void Recorrer(int km)
+    {
+        if(km<= 0) throw new ArgumentOutOfRangeException("km no puede ser menor o igual a cero");
+        else _kilometraje = Kilometraje + km;
+    }
+
+
 }

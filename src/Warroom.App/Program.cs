@@ -140,5 +140,7 @@ foreach(var o in vehicles)
     // Pattern matching
     // Es una caracteristica que permite evaluar si un valor
     // cumple con un tipo, valor constante, rango, propiedad o estructura especifica
-    if (vehicles is Iinsurable a) Console.WriteLine(a.CostoSeguro());
+   
+    Console.WriteLine($" vechicle es: {vehicles.GetType().Name} | o es: {o.GetType().Name} ");
+    if (o is Iinsurable a) Console.WriteLine("texto patter matching: ", a.CostoSeguro());
 } 
