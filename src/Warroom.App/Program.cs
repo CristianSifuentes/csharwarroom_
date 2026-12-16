@@ -209,7 +209,7 @@ catch (ArgumentOutOfRangeException ex)
 // Parte 2;  try/ catch / finally
 
 // 
-RentaServicio rentaServicio = new RentaServicio(
-    new CalculadoraRenta(), new ImpresoraRecibo(new Vehicle(), 10, 310m), new RegistroRentas()
+RentaServiceMal rentaServicio = new RentaServiceMal(
+    new CalculadoraRenta(), new ImpresoraRecibo(new Car("Toyota"), 10, 310m), new RegistroRentas()
 );
 
