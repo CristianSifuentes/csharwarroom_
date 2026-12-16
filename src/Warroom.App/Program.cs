@@ -137,4 +137,8 @@ List<Vehicle> vehicles =
 foreach(var o in vehicles)
 {
     Console.WriteLine("describir{0}: , CacularTarifa{1}: ", o.Describir(), o.CacularTarifa(10));
+    // Pattern matching
+    // Es una caracteristica que permite evaluar si un valor
+    // cumple con un tipo, valor constante, rango, propiedad o estructura especifica
+    if (vehicles is Iinsurable a) Console.WriteLine(a.CostoSeguro());
 } 

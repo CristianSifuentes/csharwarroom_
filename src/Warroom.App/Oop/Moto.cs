@@ -13,4 +13,9 @@ public class Moto : Vehicle
     {
         return dias * 300m;
     }
+
+    public override decimal CacularTarifa(int dias, bool conDescuento)
+    {
+        throw new NotImplementedException();
+    }
 }

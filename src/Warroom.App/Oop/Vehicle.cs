@@ -2,6 +2,8 @@ public abstract class Vehicle
 {
     public string Modelo {get; private set;}
     public abstract decimal CacularTarifa(int dias);
+    public abstract decimal CacularTarifa(int dias, bool conDescuento);
+
 
     public virtual string Describir() => $"{Modelo}";
 

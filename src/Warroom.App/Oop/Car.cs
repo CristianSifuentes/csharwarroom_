@@ -12,6 +12,17 @@ public class Car: Vehicle, Iinsurable
          return dias * 500m;
     }
 
+    public override decimal CacularTarifa(int dias, bool conDescuento)
+    {
+               decimal precioNormal = dias * 500m;
+        if (conDescuento)
+        {
+            
+            return precioNormal * 0.20m;
+        }
+        return precioNormal;;
+    }
+
     public decimal CostoSeguro()
     {
         return 403 * 500m;
