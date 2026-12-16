@@ -6,7 +6,8 @@ public class Moto : Vehicle
 
     public override string Describir()
     {
-        return base.Describir();
+        return "Este es una moto";
+        // return base.Describir();
     }
 
     public override decimal CacularTarifa(int dias)

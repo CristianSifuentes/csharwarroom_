@@ -30,6 +30,7 @@ public class Car: Vehicle, Iinsurable
 
     public override string Describir()
     {
-        return base.Describir();
+        return "Este es un carro";
+        // return base.Describir();
     }
 }
