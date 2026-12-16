@@ -124,3 +124,17 @@ static int Add(int x, int y)
 }
 
 Console.WriteLine($"add(2, 3) = {Add(2, 3)}");
+
+// Vehicle vehicle = new Vehicle();
+// vehicle.Kilometraje = 100;
+
+List<Vehicle> vehicles = 
+[
+    new Car("Sentra"), 
+    new Moto("Italika")
+];
+
+foreach(var o in vehicles)
+{
+    Console.WriteLine("describir{0}:, CacularTarifa{1}:", o.Describir, o.CacularTarifa);
+}
