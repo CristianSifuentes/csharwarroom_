@@ -14,7 +14,7 @@ public class Car: Vehicle, Iinsurable
 
     public override decimal CacularTarifa(int dias, bool conDescuento)
     {
-               decimal precioNormal = dias * 500m;
+        decimal precioNormal = dias * 500m;
         if (conDescuento)
         {
             
