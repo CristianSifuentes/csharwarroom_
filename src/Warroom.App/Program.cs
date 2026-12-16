@@ -93,6 +93,12 @@ foreach (var id in todos)
 var taks = 
 new PriorityQueue<string, int>();
 
+var pq = 
+ new PriorityQueue<string, int>(
+   comparer: Comparer<int>.Create((a, b) => b.CompareTo(a))
+
+ );
+
 taks.Enqueue("Muy baja prioridad", 5);
 taks.Enqueue("Muy baja prioridad x2", 5);
 taks.Enqueue("Tarea normal", 2);
