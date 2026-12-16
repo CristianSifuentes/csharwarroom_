@@ -176,7 +176,7 @@ catch (ArgumentOutOfRangeException ex)
 }
 
 
-// clases abstractas -> vehiclel
+// clases abstractas -> vehicle
 // metodos abstractos y metros concreetos
 // abstrato CalcularTarifa
 // metodo concreto Recorrer
@@ -192,5 +192,24 @@ catch (ArgumentOutOfRangeException ex)
 
 // herencia, modificadores de acceso, poliformismo,  solid
 
-// Interface Segregation
+
+// Parte 1: SOLID (S, O, I, D), tienen como objetivo no repetir código y evitar errores en tiempo de ejecucion
+// S -> Single Reponsability 
+// "Una clase debe tener una sola razon de para cambiar"
+// O Open/Closed
+// "Abierto a extesion, cerrado a modificacion
+// Liskov (ya hecho porque)
+// Interface segregation
+// "Ninguna clase debe ser obligada a depender de metodos que no usa"
+
+// Dependency Inversion +
+// "Los modulos de alto nivel no dependen de detalles; anmbos dependen de abstracciones"
+
+
+// Parte 2;  try/ catch / finally
+
+// 
+RentaServicio rentaServicio = new RentaServicio(
+    new CalculadoraRenta(), new ImpresoraRecibo(new Vehicle(), 10, 310m), new RegistroRentas()
+);
 
