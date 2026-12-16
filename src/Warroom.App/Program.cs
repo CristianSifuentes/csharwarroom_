@@ -174,3 +174,23 @@ catch (ArgumentOutOfRangeException ex)
 {
     Console.WriteLine($"Error esperado → {ex.GetType().Name}: {ex.ParamName} = {ex.ActualValue}");
 }
+
+
+// clases abstractas -> vehiclel
+// metodos abstractos y metros concreetos
+// abstrato CalcularTarifa
+// metodo concreto Recorrer
+// propiedad virtual Describir
+
+// .NET 8+ , ArgumentException and ArgumentOutOfRangeException
+
+
+// 2 clases, llamada Moto, Card
+// ambas heredan de vehicle, estan obligadas a seguir las reglas semanticas del codigo 
+// Tenemos 1 interz, IInsurable y la unica que esta obligada a imoplementar el contrato o contratos que definamos alli es Card
+
+
+// herencia, modificadores de acceso, poliformismo,  solid
+
+// Interface Segregation
+
