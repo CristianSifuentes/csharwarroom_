@@ -6,7 +6,7 @@ Lo que falta en cada tema de [INTERVIEW.md](INTERVIEW.md). Se actualiza después
 - 🔴 bug (el código hace algo incorrecto) · 🟡 mejora o concepto · 🟢 estilo
 - Cuando un tema quede en cero pendientes, palomea **Implementado** en la tabla "Mi progreso" de INTERVIEW.md.
 
-**Última revisión:** 2026-12-16 · rama `features/oop` · commit `a74fe8b` + `Vehicle.cs` local (helpers .NET 8+)
+**Última revisión:** 2026-12-16 · rama `features/oop` · commit `b63807f` + correcciones didácticas locales (OOP completo)
 
 ---
 
@@ -14,64 +14,57 @@ Lo que falta en cada tema de [INTERVIEW.md](INTERVIEW.md). Se actualiza después
 
 | # | Tema | Rama | Estado | Pendientes |
 |---|---|---|:---:|:---:|
-| 1 | OOP en C# | `features/oop` | 🟡 en curso (8/10) | 6 |
+| 1 | OOP en C# | `features/oop` | ✅ completo (falta commit) | 0 |
 | 2 | Interface vs Abstract Class | `features/oop` (mismo código) | 🟡 parcial | 2 |
 | 20 | Virtual vs Override | `features/oop` | 🟡 parcial | 2 |
-| 5 | SOLID (Liskov) | `features/oop` | 🔴 violación detectada | 1 |
+| 5 | SOLID (Liskov) | `features/oop` | 🟡 Liskov corregido; falta explicarlo | 1 |
 | 3–4, 6–19, 21–43 | Resto de C# / .NET | — | ⬜ sin empezar | — |
 | W1–W11 | Web API | Northwind | ⬜ sin empezar | — |
 
 ---
 
-## 1 · OOP en C# — `features/oop`
+## 1 · OOP en C# — `features/oop` ✅ COMPLETO (sin commit)
 
-### Bugs 🔴
-- [ ] **Bug 3, `Modelo` duplicado** (`Oop/Car.cs`, líneas 7–8). `Car` oculta el `Modelo` de `Vehicle` con un `set` público, lo que dispara el warning **CS0108** y rompe el encapsulamiento.
-  - **Qué hacer:** borrar las dos líneas. No agregar `new`.
-  - **Verificación:** la build sale sin warnings y `car.Modelo = "x"` ya no compila.
-- [x] **Bug A, pattern matching sobre la lista**: resuelto. Ahora se usa `o is Iinsurable a` y solo el carro entra al `if`.
-  - [ ] **Detalle pendiente:** `Console.WriteLine("texto patter matching: ", a.CostoSeguro())` no tiene el marcador `{0}`, así que el valor se descarta. Agregar `{0}` o usar `$"...{a.CostoSeguro()}"`.
-  - [ ] Borrar la línea temporal de diagnóstico (`vechicle es: ... | o es: ...`).
-- [ ] **Bug B, sobrecarga `abstract` que rompe Liskov** (`Oop/Vehicle.cs` línea 5 y `Oop/Moto.cs` líneas 18–21). La sobrecarga obliga a `Moto` a lanzar `NotImplementedException`.
-  - **Qué hacer:**
-    1. quitar el `abstract` de la sobrecarga en `Vehicle`;
-    2. quitar el método de `Moto`;
-    3. en `Car`, dejarlo sin `override`, como sobrecarga pura.
-  - **Alternativa:** hacerlo `virtual` en `Vehicle` con un comportamiento por defecto.
-- [ ] **Bug C, descuento invertido** (`Oop/Car.cs`, línea 21). `precioNormal * 0.20m` cobra el 20 % en lugar de descontarlo. *(El `;;` ya se corrigió ✅.)*
-  - **Verificación:** 10 días con descuento debe dar 4000, no 1000.
+> Los bugs y mejoras se corrigieron el 2026-12-16 con fines didácticos. Cada corrección quedó marcada en el código con un comentario `[BUG X corregido]` que explica el antes y el después.
+> **Te toca:** leer los comentarios, ejecutar `dotnet run` y hacer el commit.
 
-### Mejoras 🟡
-- [ ] **`Describir()` sin el modelo** (`Car.cs` y `Moto.cs`). Ahora dice "Este es un carro" y se perdió "Sentra".
-  - **Qué hacer:** combinar tu texto con `base.Describir()` mediante interpolación, para **extender** en lugar de reemplazar.
-- [ ] **Probar `Recorrer`** en `Program.cs`: `vehicles[0].Recorrer(120);` y luego imprimir `Kilometraje`.
+### Bugs 🔴 → todos resueltos
+- [x] **Bug 3, `Modelo` duplicado** (`Car.cs`): se borraron `Id` y `Modelo`. Ya no aparece el warning CS0108 y `car.Modelo = "x"` ya no compila.
+- [x] **Bug A, pattern matching** (`Program.cs`): `o is IInsurable asegurable` + interpolación `$"...{asegurable.CostoSeguro():N0}"`. Se borró la línea temporal del `GetType()`.
+- [x] **Bug B, Liskov** (`Vehicle.cs`, `Moto.cs`, `Car.cs`): la sobrecarga con descuento ya no es `abstract`. Vive **solo en `Car`**, sin `override`, y `Moto` ya no lanza `NotImplementedException`. En `Vehicle.cs` quedó comentada la alternativa `virtual`.
+- [x] **Bug C, descuento** (`Car.cs`): ahora es `precio * (1 - 0.20m)`. 10 días con descuento dan 4,000.
+
+### Mejoras 🟡 → resueltas
+- [x] `Describir()` **extiende** la base: `$"Carro {base.Describir()}"` y `$"Moto {base.Describir()}"`.
+- [x] `Recorrer` probado en `Program.cs`: 120 + 30 = 150 km, y `Recorrer(-5)` capturado con `try/catch`.
+- [x] Helpers de .NET 8+: `ThrowIfNullOrWhiteSpace` y `ThrowIfNegativeOrZero` (commit `b63807f`).
 
 ### Estilo 🟢
-- [ ] Renombrar `CacularTarifa` → **`CalcularTarifa`** (con F2, en los 3 archivos).
-- [ ] Renombrar `Iinsurable` → **`IInsurable`** (convención `I` + PascalCase).
-- [ ] Cambiar el número mágico `403 * 500m` en `CostoSeguro()` por una constante con nombre o una fórmula con sentido.
-- [ ] Cambiar la salida del `foreach` a interpolación: `$"{o.Describir()} → {o.CalcularTarifa(10):C}"`.
-- [ ] Elegir **un** idioma para los nombres: hoy se mezclan `Vehicle` / `Car` con `Moto` / `Describir`.
-- [ ] Commit con un mensaje descriptivo, por ejemplo `"OOP: fix hiding, Liskov-safe overload, pattern matching"`.
+- [x] `CacularTarifa` → `CalcularTarifa`.
+- [x] `Iinsurable` → `IInsurable`, con el archivo renombrado mediante `git mv`.
+- [x] Números mágicos → constantes con nombre (`TarifaPorDia`, `PorcentajeDescuento`, `ValorAsegurado`, `TasaSeguro`).
+- [x] Salida con interpolación y formato `:N0`.
+- [ ] *(Opcional)* Elegir un solo idioma para los nombres (`Vehicle` / `Car` frente a `Moto` / `Describir`).
+- [ ] **Commit**, por ejemplo: `git add -A src && git commit -m "OOP: fix hiding (CS0108), Liskov-safe overload, pattern matching, base.Describir"`.
 
-### Ya hecho ✅
-- [x] Rama `features/oop` creada desde `develop`.
-- [x] Carpeta `Oop/` + `Vehicle` abstracta + `Car` y `Moto` heredan con `: base(modelo)`.
-- [x] `Modelo` con `private set` y asignado en el constructor.
-- [x] Campo privado `_kilometraje` + propiedad de solo lectura + `Recorrer` suma.
-- [x] `List<Vehicle>` polimórfica: el mismo `CacularTarifa(10)` da 5000 o 3000.
-- [x] La interfaz `Iinsurable` la implementa solo `Car`.
-- [x] Probaste que `new Vehicle()` no compila (código comentado en `Program.cs`).
-- [x] Diagnóstico con `GetType()`: `vehicles` siempre es `List`1`, y `o` es `Car` o `Moto` según la vuelta.
-- [x] Pattern matching `o is Iinsurable a` aplicado al elemento (bug A).
-- [x] Validación con los helpers de .NET 8+: `ArgumentException.ThrowIfNullOrWhiteSpace(modelo)` en el constructor y `ArgumentOutOfRangeException.ThrowIfNegativeOrZero(km)` en `Recorrer`, sin `else` y con `_kilometraje += km`. *(Falta commit.)*
+### Salida actual (verificada)
+```
+Carro Sentra → tarifa 10 días: 5,000
+   Seguro: 10,000
+   Con 20 % de descuento: 4,000
+Moto Italika → tarifa 10 días: 3,000
+Carro Sentra recorrió 150 km
+Error esperado → ArgumentOutOfRangeException: km = -5
+```
+Build: **0 advertencias**.
 
-### Salida esperada al terminar
-```
-Carro Sentra → 5,000 | con descuento: 4,000
-  Seguro: ...
-Moto Italika → 3,000
-```
+### Para repasar antes del examen (los 4 pilares en tu código)
+| Pilar | Dónde verlo |
+|---|---|
+| Encapsulamiento | `Modelo { get; private set; }`, `_kilometraje` + `Recorrer()` que valida |
+| Abstracción | `abstract class Vehicle`, `abstract CalcularTarifa`, `interface IInsurable` |
+| Herencia | `Car : Vehicle`, `Moto : Vehicle`, `: base(modelo)`, `base.Describir()` |
+| Polimorfismo | En ejecución: `override` en el `foreach` de `List<Vehicle>`. En compilación: la sobrecarga `CalcularTarifa(dias, conDescuento)` |
 
 ---
 
@@ -81,7 +74,8 @@ El código de OOP ya sirve como ejemplo.
 - [ ] Agregar una segunda interfaz (por ejemplo `IElectric`) a `Car`, para demostrar que una clase **hereda de una sola base pero implementa varias interfaces**.
 
 ## 5 · SOLID — `features/oop`
-- [ ] **L (Liskov):** se resuelve con el bug B. Explicar por qué `NotImplementedException` en una clase hija rompe el contrato de la base.
+- [x] **L (Liskov):** corregido en el bug B.
+- [ ] Poder explicarlo en voz alta: Explicar por qué `NotImplementedException` en una clase hija rompe el contrato de la base.
 
 ## 20 · Virtual vs Override — `features/oop`
 - [ ] Ejecutar el experimento de CS0108 antes de borrar la línea 8. Con `car.Modelo = "Hackeado"`, `car.Describir()` sigue diciendo "Sentra".

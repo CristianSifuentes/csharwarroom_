@@ -1,8 +1,16 @@
 public abstract class Vehicle
 {
     public string Modelo {get; private set;}
-    public abstract decimal CacularTarifa(int dias);
-    public abstract decimal CacularTarifa(int dias, bool conDescuento);
+    // abstract → "OBLIGO a cada hija a implementarlo" (no tiene cuerpo).
+    // Renombrado: CacularTarifa → CalcularTarifa.
+    public abstract decimal CalcularTarifa(int dias);
+
+    // [BUG B corregido] Aquí estaba la sobrecarga abstract CalcularTarifa(int dias, bool conDescuento).
+    // Se quitó: no todas las hijas tienen descuento, así que no debe ser obligatoria.
+    // Si quisieras que estuviera en todas, la opción correcta sería virtual con un comportamiento por defecto:
+    //   public virtual decimal CalcularTarifa(int dias, bool conDescuento) => CalcularTarifa(dias);
+
+    // virtual → "DOY uno por defecto, la hija PUEDE cambiarlo" (override).
 
 
     public virtual string Describir() => $"{Modelo}";

@@ -136,11 +136,41 @@ List<Vehicle> vehicles =
 
 foreach(var o in vehicles)
 {
-    Console.WriteLine("describir{0}: , CacularTarifa{1}: ", o.Describir(), o.CacularTarifa(10));
+    // POLIMORFISMO: la MISMA llamada da resultados distintos según el tipo real (Car o Moto).
+    // Interpolación $"...{valor}" + formato :N0 (miles con separador, sin decimales).
+    Console.WriteLine($"{o.Describir()} → tarifa 10 días: {o.CalcularTarifa(10):N0}");
+
     // Pattern matching
     // Es una caracteristica que permite evaluar si un valor
     // cumple con un tipo, valor constante, rango, propiedad o estructura especifica
-   
-    Console.WriteLine($" vechicle es: {vehicles.GetType().Name} | o es: {o.GetType().Name} ");
-    if (o is Iinsurable a) Console.WriteLine("texto patter matching: ", a.CostoSeguro());
-} 
+
+    // [BUG A corregido]
+    //  1) Se pregunta al ELEMENTO (o), no a la lista (vehicles).
+    //  2) Antes: Console.WriteLine("texto: ", valor) → sin {0} el valor se descartaba.
+    //     Ahora con interpolación $ el valor va dentro de { }.
+    if (o is IInsurable asegurable)
+        Console.WriteLine($"   Seguro: {asegurable.CostoSeguro():N0}");
+
+    // La sobrecarga con descuento solo existe en Car → primero pregunto si es Car.
+    if (o is Car car)
+        Console.WriteLine($"   Con 20 % de descuento: {car.CalcularTarifa(10, conDescuento: true):N0}");
+}
+
+// ENCAPSULAMIENTO: Kilometraje solo cambia a través de Recorrer(), que valida.
+var sentra = vehicles[0];
+sentra.Recorrer(120);
+sentra.Recorrer(30);
+Console.WriteLine($"{sentra.Describir()} recorrió {sentra.Kilometraje} km");
+
+// sentra.Kilometraje = 100;   // ❌ no compila: Kilometraje no tiene set
+// sentra.Modelo = "Hackeado"; // ❌ no compila: Modelo tiene private set (antes del BUG 3 sí compilaba en Car)
+
+// La validación de .NET 8+ en acción:
+try
+{
+    sentra.Recorrer(-5);
+}
+catch (ArgumentOutOfRangeException ex)
+{
+    Console.WriteLine($"Error esperado → {ex.GetType().Name}: {ex.ParamName} = {ex.ActualValue}");
+}
