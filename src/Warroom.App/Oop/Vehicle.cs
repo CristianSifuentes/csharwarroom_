@@ -12,18 +12,28 @@ public abstract class Vehicle
 
     protected Vehicle(string modelo)
     {
-        if (string.IsNullOrWhiteSpace(modelo))
-        {
-            throw new ArgumentNullException("error");
-        }
-        Modelo = modelo;
+        // .NET 8+: valida y lanza la excepción correcta en una sola línea.
+        //   null           → ArgumentNullException
+        //   "" o "   "     → ArgumentException
+        // El nombre del parámetro ("modelo") lo agrega solo (CallerArgumentExpression).
+        // Equivale a:
+        //   if (string.IsNullOrWhiteSpace(modelo))
+        //       throw new ArgumentException("El modelo es obligatorio", nameof(modelo));
+        ArgumentException.ThrowIfNullOrWhiteSpace(modelo);
 
+        Modelo = modelo;
     }
 
     public void Recorrer(int km)
     {
-        if(km<= 0) throw new ArgumentOutOfRangeException("km no puede ser menor o igual a cero");
-        else _kilometraje = Kilometraje + km;
+        // .NET 8+: si km <= 0 lanza ArgumentOutOfRangeException con el nombre "km" y el valor recibido.
+        // Equivale a:
+        //   if (km <= 0)
+        //       throw new ArgumentOutOfRangeException(nameof(km), km, "km debe ser mayor que cero");
+        // Es una guard clause: si falla, el método termina aquí; por eso no hace falta else.
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(km);
+
+        _kilometraje += km;
     }
 
 

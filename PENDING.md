@@ -6,7 +6,7 @@ Lo que falta en cada tema de [INTERVIEW.md](INTERVIEW.md). Se actualiza después
 - 🔴 bug (el código hace algo incorrecto) · 🟡 mejora o concepto · 🟢 estilo
 - Cuando un tema quede en cero pendientes, palomea **Implementado** en la tabla "Mi progreso" de INTERVIEW.md.
 
-**Última revisión:** 2026-12-16 · rama `features/oop` · commit `215498f` + cambios locales en `Car.cs`, `Vehicle.cs` y `Program.cs`
+**Última revisión:** 2026-12-16 · rama `features/oop` · commit `a74fe8b` + `Vehicle.cs` local (helpers .NET 8+)
 
 ---
 
@@ -14,7 +14,7 @@ Lo que falta en cada tema de [INTERVIEW.md](INTERVIEW.md). Se actualiza después
 
 | # | Tema | Rama | Estado | Pendientes |
 |---|---|---|:---:|:---:|
-| 1 | OOP en C# | `features/oop` | 🟡 en curso (8/10) | 8 |
+| 1 | OOP en C# | `features/oop` | 🟡 en curso (8/10) | 6 |
 | 2 | Interface vs Abstract Class | `features/oop` (mismo código) | 🟡 parcial | 2 |
 | 20 | Virtual vs Override | `features/oop` | 🟡 parcial | 2 |
 | 5 | SOLID (Liskov) | `features/oop` | 🔴 violación detectada | 1 |
@@ -44,12 +44,6 @@ Lo que falta en cada tema de [INTERVIEW.md](INTERVIEW.md). Se actualiza después
 ### Mejoras 🟡
 - [ ] **`Describir()` sin el modelo** (`Car.cs` y `Moto.cs`). Ahora dice "Este es un carro" y se perdió "Sentra".
   - **Qué hacer:** combinar tu texto con `base.Describir()` mediante interpolación, para **extender** en lugar de reemplazar.
-- [ ] **Excepción genérica** (`Vehicle.cs`, línea 18). Cambiar `throw new Exception(...)` por `ArgumentOutOfRangeException`. Ver la pregunta 10.
-- [ ] **`else` sobrante** (`Vehicle.cs`, línea 19). Después de un `throw` no hace falta (guard clause). Usar `_kilometraje += km;`.
-- [ ] **Validación del constructor** (`Vehicle.cs`, líneas 15–17). Ya usa `IsNullOrWhiteSpace` ✅, pero lanza `ArgumentOutOfRangeException("error")`. Hay dos problemas:
-  - **Excepción equivocada:** un modelo vacío es *inválido*, no está *fuera de rango*. Corresponde `ArgumentException`.
-  - **Parámetro equivocado:** en `ArgumentOutOfRangeException`, el primer parámetro es el **nombre del parámetro**, no el mensaje.
-  - **Forma moderna:** `ArgumentException.ThrowIfNullOrWhiteSpace(modelo);` (y en `Recorrer`, `ArgumentOutOfRangeException.ThrowIfNegativeOrZero(km);`).
 - [ ] **Probar `Recorrer`** en `Program.cs`: `vehicles[0].Recorrer(120);` y luego imprimir `Kilometraje`.
 
 ### Estilo 🟢
@@ -70,6 +64,7 @@ Lo que falta en cada tema de [INTERVIEW.md](INTERVIEW.md). Se actualiza después
 - [x] Probaste que `new Vehicle()` no compila (código comentado en `Program.cs`).
 - [x] Diagnóstico con `GetType()`: `vehicles` siempre es `List`1`, y `o` es `Car` o `Moto` según la vuelta.
 - [x] Pattern matching `o is Iinsurable a` aplicado al elemento (bug A).
+- [x] Validación con los helpers de .NET 8+: `ArgumentException.ThrowIfNullOrWhiteSpace(modelo)` en el constructor y `ArgumentOutOfRangeException.ThrowIfNegativeOrZero(km)` en `Recorrer`, sin `else` y con `_kilometraje += km`. *(Falta commit.)*
 
 ### Salida esperada al terminar
 ```
