@@ -15,6 +15,7 @@ public static class SolidDemo
         DemoSrp();
         DemoOcp();
         DemoLspIsp();
+        DemoDip();
     }
 
     private static void DemoSrp()
@@ -121,6 +122,35 @@ public static class SolidDemo
         foreach (var d in carrito.OfType<IDescargable>())
             Console.WriteLine($"   Descargas  → {d.GenerarLinkDescarga(cliente.Email)}");
 
+        Console.WriteLine();
+    }
+
+    private static void DemoDip()
+    {
+        Console.WriteLine("══ D · Inversión de dependencias ══");
+        var corporativo = MusaSeed.ClienteTipo("Corporativo");
+        var vendedor = MusaSeed.Empleados[1];
+        LineaCarrito[] carrito = [new(MusaSeed.Producto("ESC-001"), 2), new(MusaSeed.Producto("MAT-001"), 3)];
+
+        Console.WriteLine(" ❌ Con new adentro (no hay forma de cambiar nada desde fuera):");
+        new Solid.Dip.CheckoutServiceMal().Checkout(corporativo, vendedor, carrito);
+        Console.WriteLine("   ⚠️ Cobró SIN el 10 % corporativo: sus promos quedaron \"quemadas\" adentro con new.");
+
+        // COMPOSITION ROOT: el ÚNICO lugar que sabe qué implementación concreta se usa.
+        var calculadora = new Solid.Ocp.CalculadoraConDescuentos(
+            [new Solid.Ocp.DescuentoPremium(), new Solid.Ocp.DescuentoCorporativo(), new Solid.Ocp.DescuentoVip()]);
+        var registro = new Solid.Dip.RegistroPedidosEnMemoria();      // siguiente paso: RegistroPedidosEf
+        var pasarela = new Solid.Dip.PasarelaFalsa();                 // producción: PasarelaMercadoPago, etc.
+
+        Console.WriteLine(" ✅ Producción simulada (avisa al cliente):");
+        var checkout = new Solid.Dip.CheckoutService(calculadora, registro, pasarela, new Solid.Dip.NotificadorConsola());
+        var pedido = checkout.Checkout(corporativo, vendedor, carrito);
+        Console.WriteLine($"   Notas del pedido: {pedido.Notas}");
+
+        Console.WriteLine(" ✅ Carga masiva (misma clase, otro notificador → cero correos):");
+        var silencioso = new Solid.Dip.CheckoutService(calculadora, registro, pasarela, new Solid.Dip.NotificadorSilencioso());
+        silencioso.Checkout(MusaSeed.ClienteTipo("Regular"), vendedor, [new(MusaSeed.Producto("LIB-001"), 1)]);
+        Console.WriteLine($"   Pedidos en el registro: {registro.Todos.Count} · CheckoutService no cambió ni una línea.");
         Console.WriteLine();
     }
 }
