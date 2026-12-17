@@ -11,6 +11,7 @@ public static class SolidDemo
     public static void Run()
     {
         DemoSrp();
+        DemoOcp();
     }
 
     private static void DemoSrp()
@@ -36,5 +37,30 @@ public static class SolidDemo
         checkout.Checkout(vip, vendedor, carrito);
         Console.WriteLine($"   Pedidos guardados: {registro.Todos.Count}");
         Console.WriteLine("   → Mismo total. SRP no cambia QUÉ hace el sistema, sino DÓNDE vive cada regla.\n");
+    }
+
+    private static void DemoOcp()
+    {
+        Console.WriteLine("══ O · Abierto/Cerrado ══");
+        var vendedor = MusaSeed.Empleados[1];
+
+        // Las promos vigentes se ARMAN aquí (composition root). La calculadora no las conoce.
+        List<Solid.Ocp.IDescuento> promos =
+        [
+            new Solid.Ocp.DescuentoPremium(),
+            new Solid.Ocp.DescuentoCorporativo(),
+            new Solid.Ocp.DescuentoVip(),
+        ];
+        var calculadora = new Solid.Ocp.CalculadoraConDescuentos(promos);
+
+        foreach (var cliente in MusaSeed.Clientes)
+        {
+            var pedido = new Musa.Entities.Pedido { Cliente = cliente, Empleado = vendedor, FechaPedido = DateTime.Now };
+            pedido.AgregarLinea(MusaSeed.Producto("CER-001"), 1);      // Vasija Ceremonial $899.99
+
+            var r = calculadora.Calcular(pedido);
+            Console.WriteLine($"   {cliente.TipoCliente.NombreTipo,-12} {r.Descuento.Nombre,-22} -{r.MontoDescuento,8:C} → {r.Total,9:C}");
+        }
+        Console.WriteLine();
     }
 }
