@@ -1,4 +1,6 @@
 using Warroom.Musa.Data;
+using Warroom.Oop;
+using Warroom.Oop.Contratos;
 using Warroom.Solid;
 
 namespace Warroom.Demos;
@@ -12,6 +14,7 @@ public static class SolidDemo
     {
         DemoSrp();
         DemoOcp();
+        DemoLspIsp();
     }
 
     private static void DemoSrp()
@@ -73,6 +76,51 @@ public static class SolidDemo
             var r = calculadora.Calcular(pedido);
             Console.WriteLine($"   {cliente.TipoCliente.NombreTipo,-12} {r.Descuento.Nombre,-22} -{r.MontoDescuento,8:C} → {r.Total,9:C}");
         }
+        Console.WriteLine();
+    }
+
+    private static void DemoLspIsp()
+    {
+        Console.WriteLine("══ L + I · Liskov y Segregación de interfaces ══");
+        var cliente = MusaSeed.ClienteTipo("Premium");
+
+        // ❌ Interfaz gorda: logística recorre todo llamando CalcularEnvio…
+        Console.WriteLine(" ❌ Interfaz gorda:");
+        List<Solid.Isp.IArticuloVendibleMal> malos = [new Solid.Isp.LaminaDigitalMal()];
+        try
+        {
+            foreach (var a in malos)
+                Console.WriteLine($"   Envío de {a.Nombre}: {a.CalcularEnvio(1):C}");
+        }
+        catch (NotSupportedException ex)
+        {
+            Console.WriteLine($"   💥 {ex.GetType().Name}: {ex.Message}");
+            Console.WriteLine("   → Viola L: el subtipo no se puede usar donde se espera la interfaz.");
+        }
+
+        // ✅ Interfaces pequeñas: UN carrito mixto, cada módulo ve solo lo que le toca.
+        Console.WriteLine(" ✅ Interfaces pequeñas:");
+        List<IVendible> carrito =
+        [
+            ArticuloArte.Desde(MusaSeed.Producto("GRAB-001")),   // Xilografía (física)
+            ArticuloArte.Desde(MusaSeed.Producto("ILUS-002")),   // Lámina impresa (física)
+            new Solid.Isp.LaminaDigital(),                       // digital
+        ];
+
+        // CHECKOUT (Liskov): trata a TODOS igual, sin if por tipo, y ninguno explota.
+        decimal total = 0;
+        foreach (var item in carrito)
+            total += item.Precio;
+        Console.WriteLine($"   Checkout: {carrito.Count} artículos → {total:C}");
+
+        // LOGÍSTICA: solo recibe lo enviable. OfType<T>() filtra por tipo (LINQ).
+        foreach (var e in carrito.OfType<IEnviable>())
+            Console.WriteLine($"   Paquetería → {((IVendible)e).Nombre}: envío {e.CalcularEnvio(1):C}");
+
+        // DESCARGAS: solo recibe lo descargable.
+        foreach (var d in carrito.OfType<IDescargable>())
+            Console.WriteLine($"   Descargas  → {d.GenerarLinkDescarga(cliente.Email)}");
+
         Console.WriteLine();
     }
 }

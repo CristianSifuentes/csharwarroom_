@@ -11,9 +11,13 @@ namespace Warroom.Oop;
 // "tipo de envío". La regla depende de la CATEGORÍA → la modelamos aparte.
 //
 // abstract → no se puede hacer new ArticuloArte(...): solo existe como Obra o como Artículo estándar.
-public abstract class ArticuloArte : IEnviable
+public abstract class ArticuloArte : IVendible, IEnviable
 {
     public Producto Producto { get; }                 // solo get → se asigna en el constructor y ya
+
+    // IVendible: lo que el checkout necesita saber de CUALQUIER artículo.
+    public string Nombre => Producto.NombreProducto;
+    public decimal Precio => Producto.Precio;
 
     protected ArticuloArte(Producto producto)         // protected → solo las hijas lo llaman (base(...))
     {
