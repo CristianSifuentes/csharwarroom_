@@ -50,6 +50,7 @@ public static class SolidDemo
             new Solid.Ocp.DescuentoPremium(),
             new Solid.Ocp.DescuentoCorporativo(),
             new Solid.Ocp.DescuentoVip(),
+            new Solid.Ocp.DescuentoBuenFin(new DateTime(2026, 11, 13), new DateTime(2026, 11, 16)),   // ← única línea nueva
         ];
         var calculadora = new Solid.Ocp.CalculadoraConDescuentos(promos);
 
@@ -57,6 +58,17 @@ public static class SolidDemo
         {
             var pedido = new Musa.Entities.Pedido { Cliente = cliente, Empleado = vendedor, FechaPedido = DateTime.Now };
             pedido.AgregarLinea(MusaSeed.Producto("CER-001"), 1);      // Vasija Ceremonial $899.99
+
+            var r = calculadora.Calcular(pedido);
+            Console.WriteLine($"   {cliente.TipoCliente.NombreTipo,-12} {r.Descuento.Nombre,-22} -{r.MontoDescuento,8:C} → {r.Total,9:C}");
+        }
+
+        // Mismo carrito, pero comprado en pleno Buen Fin: gana el MAYOR descuento (no se acumulan).
+        Console.WriteLine("   ── Pedido del 14-nov-2026 (Buen Fin) ──");
+        foreach (var cliente in MusaSeed.Clientes)
+        {
+            var pedido = new Musa.Entities.Pedido { Cliente = cliente, Empleado = vendedor, FechaPedido = new DateTime(2026, 11, 14) };
+            pedido.AgregarLinea(MusaSeed.Producto("CER-001"), 1);
 
             var r = calculadora.Calcular(pedido);
             Console.WriteLine($"   {cliente.TipoCliente.NombreTipo,-12} {r.Descuento.Nombre,-22} -{r.MontoDescuento,8:C} → {r.Total,9:C}");
