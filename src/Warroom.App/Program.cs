@@ -5,6 +5,7 @@ using Warroom.Demos;
 CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("es-MX");
 
 OopDemo.Run();
+SolidDemo.Run();
 
 // ─────────────────────────────────────────────────────────────────────────────
 // PENDIENTE DE MIGRAR A MUSA (siguiente paso): yield, StreamService, PriorityQueue, lambdas.
