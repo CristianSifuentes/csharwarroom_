@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1090" viewBox="0 0 1600 1090" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+  <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+  <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#fff" stroke="#334155" stroke-width="1.4"/></marker>
+  <style>
+    .t{font-size:15px;fill:#0f172a}
+    .s{font-size:13px;fill:#334155}
+    .h{font-size:17px;font-weight:700;fill:#0f172a}
+    .c{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:12.5px;fill:#1e293b;white-space:pre}
+    .h2{font-size:15px;font-weight:700;fill:#0f172a}
+    .tag{font-size:11.5px;font-weight:700;letter-spacing:.06em}
+    .lbl{font-size:13px;font-weight:700;fill:#334155}
+  </style>
+</defs>
+<rect width="1600" height="1090" fill="#f8fafc"/>
+<text x="40" y="52" font-size="28" font-weight="800" fill="#0f172a">I · Segregación de interfaces — cada módulo ve solo lo que usa</text>
+<text x="40" y="80" class="s">csharwarroom_ · Oop/Contratos + Solid/Isp · "Ninguna clase debe depender de métodos que no usa"</text>
+<rect x="40" y="110" width="440" height="600" rx="12" fill="#fff" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="8 5"/>
+<text x="56" y="134" class="tag" style="fill:#dc2626">❌ INTERFAZ GORDA</text>
+<text x="56" y="158" class="h">IArticuloVendibleMal</text>
+<text x="56" y="182" class="c">+ Nombre</text>
+<text x="56" y="202" class="c">+ Precio</text>
+<text x="56" y="222" class="c">+ CalcularEnvio(cantidad)</text>
+<text x="56" y="242" class="c">+ CostoSeguro()</text>
+<text x="56" y="262" class="c">+ GenerarLinkDescarga(email)</text>
+<text x="56" y="292" class="t">LaminaDigitalMal está obligada a</text>
+<text x="56" y="312" class="t">implementar los 5:</text>
+<rect x="62" y="330" width="396" height="30" rx="6" fill="#fff" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="76" y="350" class="c">Nombre</text>
+<text x="444" y="350" class="lbl" style="fill:#15803d" text-anchor="end">✅</text>
+<rect x="62" y="368" width="396" height="30" rx="6" fill="#fff" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="76" y="388" class="c">Precio</text>
+<text x="444" y="388" class="lbl" style="fill:#15803d" text-anchor="end">✅</text>
+<rect x="62" y="406" width="396" height="30" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="76" y="426" class="c">CalcularEnvio</text>
+<text x="444" y="426" class="lbl" style="fill:#dc2626" text-anchor="end">💥 throw</text>
+<rect x="62" y="444" width="396" height="30" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="76" y="464" class="c">CostoSeguro</text>
+<text x="444" y="464" class="lbl" style="fill:#dc2626" text-anchor="end">💥 throw</text>
+<rect x="62" y="482" width="396" height="30" rx="6" fill="#fff" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="76" y="502" class="c">GenerarLinkDescarga</text>
+<text x="444" y="502" class="lbl" style="fill:#15803d" text-anchor="end">✅</text>
+<text x="62" y="548" class="h" style="fill:#dc2626">Promete 5, cumple 3.</text>
+<text x="62" y="574" class="s">Y al revés: una obra física tendría que</text>
+<text x="62" y="594" class="s">fingir GenerarLinkDescarga().</text>
+<text x="62" y="626" class="s">Interfaz gorda → alguien lanza NotSupported</text>
+<text x="62" y="646" class="s">→ se rompe Liskov. I y L van juntas.</text>
+<text x="62" y="680" class="c" style="fill:#475569">Solid/Isp/IArticuloVendibleMal.cs</text>
+<text x="520" y="148" class="h">① Módulos</text>
+<text x="520" y="170" class="s">(clientes de</text>
+<text x="520" y="188" class="s">la interfaz)</text>
+<text x="520" y="300" class="h">② Contratos</text>
+<text x="520" y="322" class="s">pequeños</text>
+<text x="520" y="340" class="c" style="fill:#475569">Oop/Contratos/</text>
+<rect x="700" y="110" width="205" height="100" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="716" y="134" class="tag" style="fill:#475569">CHECKOUT</text>
+<text x="716" y="158" class="h">Caja</text>
+<text x="716" y="182" class="c">foreach item → .Precio</text>
+<polyline points="802.5,210 802.5,256" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="810.5" y="240" class="s">solo ve esto</text>
+<rect x="700" y="260" width="205" height="110" rx="12" fill="#fff" stroke="#475569" stroke-width="2.5"/>
+<text x="716" y="284" class="tag" style="fill:#475569">«interface»</text>
+<text x="716" y="308" class="h">IVendible</text>
+<text x="716" y="332" class="c">+ Nombre</text>
+<text x="716" y="351" class="c">+ Precio</text>
+<rect x="918" y="110" width="205" height="100" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="934" y="134" class="tag" style="fill:#475569">LOGÍSTICA</text>
+<text x="934" y="158" class="h">Paquetería</text>
+<text x="934" y="182" class="c">.OfType&lt;IEnviable&gt;()</text>
+<polyline points="1020.5,210 1020.5,256" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="1028.5" y="240" class="s">solo ve esto</text>
+<rect x="918" y="260" width="205" height="110" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+<text x="934" y="284" class="tag" style="fill:#2563eb">«interface»</text>
+<text x="934" y="308" class="h">IEnviable</text>
+<text x="934" y="332" class="c">+ CalcularEnvio(cant)</text>
+<rect x="1136" y="110" width="205" height="100" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="1152" y="134" class="tag" style="fill:#475569">SEGUROS</text>
+<text x="1152" y="158" class="h">Aseguradora</text>
+<text x="1152" y="182" class="c">.OfType&lt;IAsegurable&gt;()</text>
+<polyline points="1238.5,210 1238.5,256" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="1246.5" y="240" class="s">solo ve esto</text>
+<rect x="1136" y="260" width="205" height="110" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>
+<text x="1152" y="284" class="tag" style="fill:#ea580c">«interface»</text>
+<text x="1152" y="308" class="h">IAsegurable</text>
+<text x="1152" y="332" class="c">+ CostoSeguro()</text>
+<rect x="1354" y="110" width="205" height="100" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="1370" y="134" class="tag" style="fill:#475569">DESCARGAS</text>
+<text x="1370" y="158" class="h">Entrega digital</text>
+<text x="1370" y="182" class="c">.OfType&lt;IDescargable&gt;()</text>
+<polyline points="1456.5,210 1456.5,256" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="1464.5" y="240" class="s">solo ve esto</text>
+<rect x="1354" y="260" width="205" height="110" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2.5"/>
+<text x="1370" y="284" class="tag" style="fill:#0d9488">«interface»</text>
+<text x="1370" y="308" class="h">IDescargable</text>
+<text x="1370" y="332" class="c">+ GenerarLinkDescarga(</text>
+<text x="1370" y="351" class="c">    email)</text>
+<rect x="510" y="400" width="1050" height="64" rx="8" fill="#fff" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="520" y="400" class="s"></text>
+<rect x="740" y="414" width="126" height="36" rx="18" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<text x="802.5" y="438" class="lbl" style="fill:#475569" text-anchor="middle" font-size="11.5">✓ implementa</text>
+<rect x="958" y="414" width="126" height="36" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="1020.5" y="438" class="lbl" style="fill:#2563eb" text-anchor="middle" font-size="11.5">✓ implementa</text>
+<rect x="1176" y="414" width="126" height="36" rx="18" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="1238.5" y="438" class="lbl" style="fill:#ea580c" text-anchor="middle" font-size="11.5">✓ implementa</text>
+<text x="1456.5" y="438" class="t" style="fill:#94a3b8" text-anchor="middle">—</text>
+<rect x="510" y="474" width="1050" height="64" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="520" y="474" class="s"></text>
+<rect x="740" y="488" width="126" height="36" rx="18" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<text x="802.5" y="512" class="lbl" style="fill:#475569" text-anchor="middle" font-size="11.5">✓ implementa</text>
+<rect x="958" y="488" width="126" height="36" rx="18" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="1020.5" y="512" class="lbl" style="fill:#2563eb" text-anchor="middle" font-size="11.5">✓ implementa</text>
+<text x="1238.5" y="512" class="t" style="fill:#94a3b8" text-anchor="middle">—</text>
+<text x="1456.5" y="512" class="t" style="fill:#94a3b8" text-anchor="middle">—</text>
+<rect x="510" y="548" width="1050" height="64" rx="8" fill="#fff" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="520" y="548" class="s"></text>
+<rect x="740" y="562" width="126" height="36" rx="18" fill="#fff" stroke="#475569" stroke-width="1.5"/>
+<text x="802.5" y="586" class="lbl" style="fill:#475569" text-anchor="middle" font-size="11.5">✓ implementa</text>
+<text x="1020.5" y="586" class="t" style="fill:#94a3b8" text-anchor="middle">—</text>
+<text x="1238.5" y="586" class="t" style="fill:#94a3b8" text-anchor="middle">—</text>
+<rect x="1394" y="562" width="126" height="36" rx="18" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+<text x="1456.5" y="586" class="lbl" style="fill:#0d9488" text-anchor="middle" font-size="11.5">✓ implementa</text>
+<rect x="510" y="400" width="180" height="64" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="524" y="428" class="lbl" style="fill:#0f172a">ObraOriginal</text>
+<text x="524" y="448" class="s" font-size="11.5">Pintura, Escultura, Foto…</text>
+<rect x="510" y="474" width="180" height="64" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="524" y="502" class="lbl" style="fill:#0f172a">ArticuloEstandar</text>
+<text x="524" y="522" class="s" font-size="11.5">Libros, Materiales, Láminas</text>
+<rect x="510" y="548" width="180" height="64" rx="8" fill="#fff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="524" y="576" class="lbl" style="fill:#0f172a">LaminaDigital</text>
+<text x="524" y="596" class="s" font-size="11.5">nuevo · se descarga</text>
+<text x="510" y="640" class="lbl">③ Quién implementa qué — cada clase promete SOLO lo que puede cumplir</text>
+<rect x="40" y="740" width="1520" height="320" rx="14" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="62" y="772" class="h">Salida real · un carrito mixto, cada módulo recibe solo su parte (SolidDemo.DemoLspIsp)</text>
+<rect x="62" y="790" width="760" height="130" rx="8" fill="#0f172a" stroke="#0f172a" stroke-width="1"/>
+<text x="80" y="818" class="c" style="fill:#e2e8f0">Checkout: 3 artículos → $184.97</text>
+<text x="80" y="844" class="c" style="fill:#93c5fd">Paquetería → Xilografía Selva: envío $45.00</text>
+<text x="80" y="870" class="c" style="fill:#93c5fd">Paquetería → Lámina Flora Andina: envío $9.50</text>
+<text x="80" y="896" class="c" style="fill:#5eead4">Descargas  → https://musa.art/d/flora-andina?to=martín.garcía1@email.com</text>
+<text x="62" y="952" class="t">La lámina digital nunca llega a la paquetería; la xilografía nunca llega a descargas.</text>
+<text x="62" y="976" class="s">Nadie tiene que preguntar "¿soportas esto?" ni atrapar NotSupportedException.</text>
+<rect x="860" y="790" width="680" height="250" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+<text x="880" y="820" class="h">Por qué le importa al negocio</text>
+<text x="880" y="848" class="s">• Cada socio integra solo lo suyo: una paquetería nueva</text>
+<text x="880" y="869" class="s">   implementa IEnviable (1 método), no 5.</text>
+<text x="880" y="890" class="s">• Integrar terceros es más rápido y más barato.</text>
+<text x="880" y="911" class="s">• Un cambio en descargas no recompila ni re-prueba logística:</text>
+<text x="880" y="932" class="s">   menos módulos afectados, menos riesgo.</text>
+<text x="880" y="953" class="s">• Nadie promete lo que no puede cumplir</text>
+<text x="880" y="974" class="s">   (enviar físicamente una obra digital).</text>
+<text x="880" y="995" class="s">• Regla práctica: si una clase deja métodos vacíos o con</text>
+<text x="880" y="1016" class="s">   throw, la interfaz está pidiendo dividirse.</text>
+</svg>
