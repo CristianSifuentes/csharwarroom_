@@ -7,6 +7,7 @@ using System.Xml.Linq;
 using System.Reflection;
 using System.Security.Cryptography.X509Certificates;
 using System.Formats.Asn1;
+using System.Dynamic;
 
 // algo real es aquello que tiene existencia objetiva, 
 // verdarera o ofectiva, independientemente de si lo imaginamos o no
@@ -177,14 +178,19 @@ namespace HelloWorld
 
 	    public class Pintura: ObraArte
 		{
-            public override string Apreciacion => $"{nombre}";
+			// una propiedad guarda un dato o estado de un objeto, 
+			// mientras que una función es un bloque de código que
+			// ejecuta una acción o calcula un resultado
+			// The modifier 'override' is not valid for this item.CS0106
+			// public override string Apreciacion = $"{nombre}";  <- con '=' y sin { } es un CAMPO, no una propiedad
+            public override string Apreciacion { get; set; } = $"{nombre}";
 
         }
 		public class Novela: ObraArte
 		{
-			public override string Apreciacion => $"{nombre}";
+			public override string Apreciacion { get; set; } = $"{nombre}";
 
-		}
+        }
 		
 		// las clases abstractas no estan obligadas a implementar nada de otra clase abstracta
 		public abstract class ObraArteAbstracta: ObraArte
