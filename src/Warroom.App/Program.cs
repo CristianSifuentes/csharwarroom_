@@ -174,6 +174,17 @@ namespace HelloWorld
 			}
 			
 		}
+
+	    public class Pintura: ObraArte
+		{
+            public override string Apreciacion => $"{nombre}";
+
+        }
+		public class Novela: ObraArte
+		{
+			public override string Apreciacion => $"{nombre}";
+
+		}
 		
 		// las clases abstractas no estan obligadas a implementar nada de otra clase abstracta
 		public abstract class ObraArteAbstracta: ObraArte
@@ -204,6 +215,14 @@ namespace HelloWorld
 			// Cannot create an instance of the abstract type or interface 'Program.ObraArteAbstracta'.CS0144
 			// aunque ObraArteAbstracta ya implementa Apreciacion, sigue marcada como abstract y no se puede usar con new
 			//ObraArte obraAbstracta = new ObraArteAbstracta();
+
+			ObraArte obraArteAbstracta = new ObraArteNoAbstracta();
+			obraArteAbstracta.Apreciacion ="esta bonita";
+			obraArteAbstracta.nombre="obra2";
+			obraArteAbstracta.autor = "garcia marquez";
+
+
+		
 
 			
 			
