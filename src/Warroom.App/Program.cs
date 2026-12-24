@@ -190,11 +190,23 @@ namespace HelloWorld
 
         public static void Main(string[] args)
 		{
+
+            // Non-invocable member 'Program.ObraArteAbstracta' cannot be used like a method.CS1955
+			//ObraArte obraArte = ObraArteAbstracta();}
+
+            // si me dejo hacer la instancia, porque la clase ObraArteNoAbstracta NO es abstracta
+			ObraArte obraArte = new ObraArteNoAbstracta();
+			obraArte.Apreciacion ="esta fea";
+			obraArte.nombre="obra1";
+			obraArte.autor = "piccaso";
+
+
+			// Cannot create an instance of the abstract type or interface 'Program.ObraArteAbstracta'.CS0144
+			// aunque ObraArteAbstracta ya implementa Apreciacion, sigue marcada como abstract y no se puede usar con new
+			//ObraArte obraAbstracta = new ObraArteAbstracta();
+
 			
-
-
-
-
+			
 		}
 
 
