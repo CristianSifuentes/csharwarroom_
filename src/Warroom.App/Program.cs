@@ -209,7 +209,10 @@ namespace HelloWorld
 		}
         public class ObraArteNoAbstracta : ObraArte
         {
-            public override string Apreciacion { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+			// Unhandled exception. System.NotImplementedException (en tiempo de ejecución, NO de compilación)
+			// public override string Apreciacion { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+			// el stub que genera el IDE compila, pero revienta en cuanto alguien llama al get o al set
+            public override string Apreciacion { get; set; } = string.Empty;
         }
 
         public static void Main(string[] args)
