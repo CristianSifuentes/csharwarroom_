@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1090" viewBox="0 0 1600 1090" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+  <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+  <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+  <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#fff" stroke="#334155" stroke-width="1.4"/></marker>
+  <style>
+    .t{font-size:15px;fill:#0f172a}
+    .s{font-size:13px;fill:#334155}
+    .h{font-size:17px;font-weight:700;fill:#0f172a}
+    .c{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:12.5px;fill:#1e293b;white-space:pre}
+    .h2{font-size:15px;font-weight:700;fill:#0f172a}
+    .tag{font-size:11.5px;font-weight:700;letter-spacing:.06em}
+    .lbl{font-size:13px;font-weight:700;fill:#334155}
+  </style>
+</defs>
+<rect width="1600" height="1090" fill="#f8fafc"/>
+<text x="40" y="52" font-size="28" font-weight="800" fill="#0f172a">L · Sustitución de Liskov — un solo checkout para todo lo que se vende</text>
+<text x="40" y="80" class="s">csharwarroom_ · Oop/ + Solid/Isp · "Un subtipo debe poder usarse donde se espera su base, sin sorpresas"</text>
+<rect x="40" y="110" width="720" height="460" rx="12" fill="#fff" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="8 5"/>
+<text x="56" y="134" class="tag" style="fill:#dc2626">❌ UN SUBTIPO QUE ROMPE EL CONTRATO</text>
+<text x="56" y="158" class="h">LaminaDigitalMal : IArticuloVendibleMal</text>
+<text x="56" y="182" class="c">// logística confía en el contrato: todo IArticuloVendibleMal tiene CalcularEnvio</text>
+<text x="56" y="202" class="c">foreach (var a in articulos)</text>
+<text x="56" y="222" class="c">    envio += a.CalcularEnvio(1);</text>
+<rect x="62" y="230" width="676" height="36" rx="8" fill="#fff" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="78" y="253" class="t">obra física (pintura, escultura, cerámica…)</text>
+<text x="722" y="253" class="lbl" style="fill:#15803d" text-anchor="end">✅ calcula su envío</text>
+<rect x="62" y="274" width="676" height="36" rx="8" fill="#fff" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="78" y="297" class="t">artículo físico (libro, lámina impresa…)</text>
+<text x="722" y="297" class="lbl" style="fill:#15803d" text-anchor="end">✅ calcula su envío</text>
+<rect x="62" y="318" width="676" height="36" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+<text x="78" y="341" class="t">LaminaDigitalMal</text>
+<text x="722" y="341" class="lbl" style="fill:#dc2626" text-anchor="end">💥 NotSupportedException</text>
+<text x="78" y="384" class="c" style="fill:#dc2626">"Una obra digital no se envía físicamente."  ← lanzada por la HIJA, no por el programa</text>
+<text x="62" y="420" class="h">Síntomas de violar L</text>
+<text x="62" y="446" class="s">• una falla que solo pasa con cierto tipo de producto</text>
+<text x="62" y="468" class="s">• NotImplementedException / NotSupportedException en una clase hija</text>
+<text x="62" y="490" class="s">• aparecen  if (a is LaminaDigitalMal) …  por todo el sistema</text>
+<rect x="62" y="506" width="676" height="50" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="78" y="527" class="s">Ya lo viviste en OOP · BUG B: Moto lanzaba NotImplementedException en</text>
+<text x="78" y="546" class="s">CalcularTarifa(dias, conDescuento). Hoy la sobrecarga vive SOLO en ObraOriginal.</text>
+<rect x="800" y="110" width="760" height="460" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2.5"/>
+<text x="822" y="142" class="tag" style="fill:#15803d">✅ CONTRATO QUE TODOS PUEDEN CUMPLIR</text>
+<rect x="1010" y="160" width="340" height="100" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2.5"/>
+<text x="1026" y="184" class="tag" style="fill:#1d4ed8">«interface» · Oop/Contratos</text>
+<text x="1026" y="208" class="h">IVendible</text>
+<text x="1026" y="232" class="c">+ Nombre : string   + Precio : decimal</text>
+<rect x="830" y="330" width="360" height="120" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+<text x="846" y="354" class="tag" style="fill:#475569">abstract · IVendible, IEnviable</text>
+<text x="846" y="378" class="h">ArticuloArte</text>
+<text x="846" y="402" class="c">+ Producto   (la fila de dbo.Productos)</text>
+<text x="846" y="421" class="c">+ Desde(Producto)  // factory por CategoriaID</text>
+<rect x="1250" y="330" width="290" height="120" rx="12" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+<text x="1266" y="354" class="tag" style="fill:#0f766e">IVendible, IDescargable</text>
+<text x="1266" y="378" class="h">LaminaDigital</text>
+<text x="1266" y="402" class="s">producto digital nuevo (aún no en BD)</text>
+<text x="1266" y="421" class="s">no promete envío → no lo implementa</text>
+<polyline points="1010,330 1110,264" fill="none" stroke="#334155" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#tri)"/>
+<polyline points="1395,330 1260,264" fill="none" stroke="#334155" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#tri)"/>
+<rect x="830" y="480" width="230" height="76" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="846" y="504" class="h">ObraOriginal</text>
+<text x="846" y="528" class="s">Pintura · Escultura · Foto…</text>
+<rect x="1080" y="480" width="230" height="76" rx="12" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="1096" y="504" class="h">ArticuloEstandar</text>
+<text x="1096" y="528" class="s">Materiales · Libros · Láminas</text>
+<polyline points="945,480 960,454" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#tri)"/>
+<polyline points="1195,480 1080,454" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#tri)"/>
+<text x="1330" y="500" class="s">heredan de ArticuloArte</text>
+<text x="1330" y="520" class="s">(override CalcularEnvio)</text>
+<text x="1330" y="540" class="s">▷ con línea sólida</text>
+<rect x="40" y="600" width="1520" height="460" rx="14" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+<text x="62" y="632" class="h">② Se USA · el checkout trata a TODOS igual (SolidDemo.DemoLspIsp)</text>
+<text x="62" y="662" class="c">List&lt;IVendible&gt; carrito = [ ArticuloArte.Desde(GRAB-001), ArticuloArte.Desde(ILUS-002), new LaminaDigital() ];</text>
+<text x="62" y="684" class="c">foreach (var item in carrito) total += item.Precio;      // sin if por tipo, sin try/catch</text>
+<rect x="62" y="712" width="820" height="36" rx="8" fill="#fff" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="78" y="735" class="t">Xilografía Selva</text>
+<text x="470" y="735" class="c" style="fill:#475569">ObraOriginal</text>
+<text x="720" y="735" class="c">$139.99</text>
+<text x="866" y="735" class="lbl" text-anchor="end">✅</text>
+<rect x="62" y="756" width="820" height="36" rx="8" fill="#fff" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="78" y="779" class="t">Lámina Flora Andina</text>
+<text x="470" y="779" class="c" style="fill:#475569">ArticuloEstandar</text>
+<text x="720" y="779" class="c">$34.99</text>
+<text x="866" y="779" class="lbl" text-anchor="end">✅</text>
+<rect x="62" y="800" width="820" height="36" rx="8" fill="#fff" stroke="#e2e8f0" stroke-width="1.2"/>
+<text x="78" y="823" class="t">Lámina digital Flora Andina (PNG 4K)</text>
+<text x="470" y="823" class="c" style="fill:#475569">LaminaDigital</text>
+<text x="720" y="823" class="c">$9.99</text>
+<text x="866" y="823" class="lbl" text-anchor="end">✅</text>
+<rect x="62" y="846" width="820" height="40" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="78" y="872" class="h">Checkout: 3 artículos → $184.97</text>
+<text x="78" y="916" class="t">Negocio: el catálogo crece sin miedo — óleos, láminas, obras digitales o tarjetas de regalo</text>
+<text x="78" y="938" class="t">entran al MISMO checkout. Menos casos especiales (if) → mantenimiento más barato.</text>
+<text x="78" y="966" class="s">También aplica a proveedores: cambias de pasarela o paquetería si la nueva cumple el mismo contrato.</text>
+<rect x="920" y="712" width="620" height="330" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+<text x="940" y="742" class="h">Las reglas del contrato (lo que preguntan en entrevista)</text>
+<text x="940" y="776" class="lbl">Precondiciones:</text>
+<text x="1080" y="776" class="s">la hija no exige MÁS que la base</text>
+<text x="1080" y="802" class="s">(no pide cantidad &gt; 5 si la base acepta &gt; 0)</text>
+<text x="940" y="828" class="lbl">Postcondiciones:</text>
+<text x="1080" y="828" class="s">la hija no promete MENOS</text>
+<text x="1080" y="854" class="s">(si la base devuelve un costo, la hija también)</text>
+<text x="940" y="880" class="lbl">Excepciones:</text>
+<text x="1080" y="880" class="s">la hija no lanza excepciones NUEVAS</text>
+<text x="1080" y="906" class="s">(NotSupportedException ← la violación de arriba)</text>
+<text x="940" y="932" class="lbl">Invariantes:</text>
+<text x="1080" y="932" class="s">se respetan las reglas del objeto</text>
+<text x="1080" y="958" class="s">(Producto.Stock nunca negativo, private set)</text>
+<text x="940" y="1000" class="s">Prueba rápida: si necesitas preguntar "¿de qué tipo es?"</text>
+<text x="940" y="1022" class="s">antes de llamar un método del contrato, se viola L.</text>
+</svg>

@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <style>
+      .t{font-size:15px;fill:#0f172a}
+      .s{font-size:13px;fill:#334155}
+      .h{font-size:17px;font-weight:700;fill:#0f172a}
+      .c{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:12.5px;fill:#1e293b;white-space:pre}
+      .tag{font-size:11.5px;font-weight:700;letter-spacing:.06em}
+      .lbl{font-size:13px;font-weight:700;fill:#334155}
+    </style>
+  </defs>
+
+  <rect width="1600" height="1060" fill="#f8fafc"/>
+
+  <!-- Título -->
+  <text x="40" y="52" font-size="28" font-weight="800" style="fill:#0f172a">S · Responsabilidad única — Checkout de Musa</text>
+  <text x="40" y="80" class="s">csharwarroom_ · src/Warroom.App/Solid/Srp · "Una clase debe tener una sola razón para cambiar"  ·  Color = equipo dueño = razón de cambio</text>
+
+  <!-- ============ IZQUIERDA: ANTES ============ -->
+  <rect x="40" y="110" width="460" height="450" rx="14" fill="#fff" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="8 5"/>
+  <text x="62" y="142" class="h" style="fill:#dc2626">❌ Antes: PedidoServiceMal</text>
+  <text x="62" y="164" class="c">Checkout(cliente, vendedor, carrito)</text>
+
+  <rect x="62" y="182" width="416" height="74" rx="8" fill="#ffedd5" stroke="#ea580c"/>
+  <text x="76" y="204" class="tag" style="fill:#c2410c">BODEGA</text>
+  <text x="76" y="225" class="c">producto.DescontarStock(cant)</text>
+  <text x="76" y="244" class="c">pedido.AgregarLinea(producto, cant)</text>
+
+  <rect x="62" y="266" width="416" height="74" rx="8" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="76" y="288" class="tag" style="fill:#15803d">FINANZAS</text>
+  <text x="76" y="309" class="c">total += cantidad * precioUnitario</text>
+  <text x="76" y="328" class="c">if (TipoClienteID == 4) total *= 0.85m</text>
+
+  <rect x="62" y="350" width="416" height="56" rx="8" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="76" y="372" class="tag" style="fill:#1d4ed8">TI · PERSISTENCIA</text>
+  <text x="76" y="393" class="c">_pedidos.Add(pedido)  // List&lt;Pedido&gt; adentro</text>
+
+  <rect x="62" y="416" width="416" height="56" rx="8" fill="#f3e8ff" stroke="#9333ea"/>
+  <text x="76" y="438" class="tag" style="fill:#7e22ce">MARKETING · TICKET</text>
+  <text x="76" y="459" class="c">Console.WriteLine($"Ticket #...")</text>
+
+  <text x="62" y="500" class="t" font-weight="700" style="fill:#dc2626">4 equipos · 1 archivo · 4 razones para cambiar</text>
+  <text x="62" y="522" class="s">Cambiar el ticket de Navidad puede romper el cobro.</text>
+  <text x="62" y="542" class="s">Si un cobro falla, hay que leer TODO para encontrarlo.</text>
+
+  <!-- flecha "se divide en" -->
+  <path d="M500,335 C530,335 520,190 556,175" fill="none" stroke="#dc2626" stroke-width="2.5" marker-end="url(#arrR)"/>
+  <text x="503" y="362" class="lbl" style="fill:#dc2626" font-size="12">se divide</text><text x="503" y="378" class="lbl" style="fill:#dc2626" font-size="12">en ↗</text>
+
+  <!-- Leyenda -->
+  <rect x="40" y="590" width="460" height="170" rx="14" fill="#fff" stroke="#cbd5e1"/>
+  <text x="62" y="620" class="h">Leyenda</text>
+  <rect x="62" y="636" width="18" height="18" rx="4" fill="#dcfce7" stroke="#16a34a"/><text x="90" y="650" class="s">Finanzas · cuánto cuesta</text>
+  <rect x="62" y="664" width="18" height="18" rx="4" fill="#dbeafe" stroke="#2563eb"/><text x="90" y="678" class="s">TI · dónde se guarda</text>
+  <rect x="62" y="692" width="18" height="18" rx="4" fill="#f3e8ff" stroke="#9333ea"/><text x="90" y="706" class="s">Marketing · cómo se ve</text>
+  <rect x="62" y="720" width="18" height="18" rx="4" fill="#ffedd5" stroke="#ea580c"/><text x="90" y="734" class="s">Bodega · regla del stock (vive en la entidad)</text>
+  <rect x="290" y="636" width="18" height="18" rx="4" fill="#e2e8f0" stroke="#475569"/><text x="318" y="650" class="s">Coordinación del flujo</text>
+  <line x1="290" y1="678" x2="330" y2="678" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/><text x="340" y="682" class="s">llama a</text>
+  <line x1="290" y1="706" x2="330" y2="706" stroke="#334155" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/><text x="340" y="710" class="s">crea / inyecta</text>
+
+  <!-- ============ DERECHA: DESPUÉS ============ -->
+  <!-- Composition root -->
+  <rect x="560" y="110" width="1000" height="126" rx="14" fill="#fff" stroke="#475569" stroke-width="2"/>
+  <text x="582" y="140" class="h">① Se CREA · SolidDemo.DemoSrp()  — composition root</text>
+  <text x="582" y="162" class="s">El único lugar que hace new. Arma las piezas y se las entrega al coordinador por constructor.</text>
+  <text x="582" y="190" class="c">var registro = new RegistroPedidos();</text>
+  <text x="582" y="210" class="c">var checkout = new CheckoutService(new CalculadoraPedido(), new ImpresoraTicket(), registro);</text>
+  <text x="582" y="228" class="c">checkout.Checkout(vip, vendedor, carrito);</text>
+
+  <path d="M1060,236 L1060,276" stroke="#334155" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="1070" y="262" class="lbl">inyecta por constructor</text>
+
+  <!-- CheckoutService -->
+  <rect x="820" y="280" width="480" height="250" rx="14" fill="#e2e8f0" stroke="#475569" stroke-width="2.5"/>
+  <text x="842" y="308" class="tag" style="fill:#475569">COORDINADOR · única razón: cambia el FLUJO</text>
+  <text x="842" y="332" class="h">CheckoutService</text>
+  <line x1="842" y1="342" x2="1278" y2="342" stroke="#94a3b8"/>
+  <text x="842" y="362" class="c">- _calculadora : CalculadoraPedido</text>
+  <text x="842" y="380" class="c">- _impresora   : ImpresoraTicket</text>
+  <text x="842" y="398" class="c">- _registro    : RegistroPedidos</text>
+  <line x1="842" y1="408" x2="1278" y2="408" stroke="#94a3b8"/>
+  <text x="842" y="428" class="c">+ Checkout(cliente, vendedor, carrito) : Pedido</text>
+  <text x="858" y="450" class="s">  a) arma el Pedido (cliente, empleado, sucursal)</text>
+  <text x="858" y="468" class="s">  b) por cada línea → ②a DescontarStock · ②b AgregarLinea</text>
+  <text x="858" y="486" class="s">  c) ③ Calcular → ④ Guardar → ⑤ Imprimir</text>
+  <text x="842" y="514" class="s" font-style="italic">No calcula, no imprime, no guarda: orquesta.</text>
+
+  <!-- Servicios -->
+  <rect x="560" y="590" width="280" height="140" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="578" y="614" class="tag" style="fill:#15803d">FINANZAS</text>
+  <text x="578" y="638" class="h">CalculadoraPedido</text>
+  <text x="578" y="662" class="c">+ Calcular(Pedido) : decimal</text>
+  <text x="578" y="686" class="s">Σ Cantidad × PrecioUnitario</text>
+  <text x="578" y="706" class="s">⚠ el if VIP sigue aquí → lo arregla la O</text>
+
+  <rect x="900" y="590" width="300" height="140" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="918" y="614" class="tag" style="fill:#1d4ed8">TI · PERSISTENCIA</text>
+  <text x="918" y="638" class="h">RegistroPedidos</text>
+  <text x="918" y="662" class="c">+ Guardar(Pedido)</text>
+  <text x="918" y="682" class="c">+ Todos : IReadOnlyList&lt;Pedido&gt;</text>
+  <text x="918" y="706" class="s">hoy List en memoria · mañana EF Core</text>
+
+  <rect x="1260" y="590" width="300" height="140" rx="12" fill="#f3e8ff" stroke="#9333ea" stroke-width="2"/>
+  <text x="1278" y="614" class="tag" style="fill:#7e22ce">MARKETING · TICKET</text>
+  <text x="1278" y="638" class="h">ImpresoraTicket</text>
+  <text x="1278" y="662" class="c">+ Imprimir(Pedido)</text>
+  <text x="1278" y="686" class="s">datos por MÉTODO, no constructor:</text>
+  <text x="1278" y="706" class="s">una impresora → muchos tickets</text>
+
+  <!-- Flechas del coordinador -->
+  <path d="M832,530 L700,586" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="650" y="548" class="lbl">③ Calcular</text>
+  <path d="M1050,530 L1050,586" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="1058" y="562" class="lbl">④ Guardar</text>
+  <path d="M1290,530 L1405,586" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="1352" y="552" class="lbl">⑤ Imprimir</text>
+  <path d="M880,530 L880,786" fill="none" stroke="#334155" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="846" y="770" class="lbl" text-anchor="end">②b AgregarLinea</text>
+  <path d="M1230,530 L1230,766 L1445,766 L1445,786" fill="none" stroke="#ea580c" stroke-width="2.2" marker-end="url(#arr)"/>
+  <text x="1238" y="758" class="lbl" style="fill:#c2410c">②a DescontarStock</text>
+
+  <!-- ============ ENTIDADES ============ -->
+  <rect x="40" y="790" width="1520" height="230" rx="14" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="62" y="818" class="h">Musa/Entities — espejo de las tablas de SQL Server · todas las piezas reciben y devuelven estas clases</text>
+
+  <rect x="60" y="836" width="230" height="160" rx="10" fill="#f1f5f9" stroke="#64748b"/>
+  <text x="74" y="858" class="tag" style="fill:#475569">ENTRADA · Solid/</text>
+  <text x="74" y="880" class="h">LineaCarrito</text>
+  <text x="74" y="902" class="c">record(Producto, Cantidad)</text>
+  <text x="74" y="926" class="s">lo que el cliente elige</text>
+  <text x="74" y="944" class="s">antes de que exista el pedido</text>
+
+  <rect x="314" y="836" width="230" height="160" rx="10" fill="#f8fafc" stroke="#64748b"/>
+  <text x="328" y="858" class="tag" style="fill:#475569">dbo.Clientes</text>
+  <text x="328" y="880" class="h">Cliente</text>
+  <text x="328" y="902" class="c">TipoClienteID → TipoCliente</text>
+  <text x="328" y="926" class="s">quien COMPRA</text>
+
+  <rect x="568" y="836" width="230" height="160" rx="10" fill="#f8fafc" stroke="#64748b"/>
+  <text x="582" y="858" class="tag" style="fill:#475569">dbo.Empleados</text>
+  <text x="582" y="880" class="h">Empleado</text>
+  <text x="582" y="902" class="c">SucursalID → Sucursal</text>
+  <text x="582" y="926" class="s">quien VENDE</text>
+
+  <rect x="822" y="836" width="230" height="160" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <text x="836" y="858" class="tag" style="fill:#475569">dbo.Pedidos</text>
+  <text x="836" y="880" class="h">Pedido</text>
+  <text x="836" y="902" class="c">+ AgregarLinea(p, cant)</text>
+  <text x="836" y="922" class="c">+ Subtotal</text>
+  <text x="836" y="942" class="c">  Total · Estado</text>
+  <text x="836" y="966" class="s">tabla central</text>
+
+  <rect x="1076" y="836" width="230" height="160" rx="10" fill="#f8fafc" stroke="#64748b"/>
+  <text x="1090" y="858" class="tag" style="fill:#475569">dbo.DetallePedidos</text>
+  <text x="1090" y="880" class="h">DetallePedido</text>
+  <text x="1090" y="902" class="c">Cantidad · PrecioUnitario</text>
+  <text x="1090" y="922" class="c">+ Subtotal</text>
+  <text x="1090" y="946" class="s">precio CONGELADO al vender</text>
+
+  <rect x="1330" y="836" width="210" height="160" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="1344" y="858" class="tag" style="fill:#c2410c">dbo.Productos · BODEGA</text>
+  <text x="1344" y="880" class="h">Producto</text>
+  <text x="1344" y="902" class="c">Stock { private set }</text>
+  <text x="1344" y="922" class="c">+ DescontarStock(n)</text>
+  <text x="1344" y="946" class="s">la regla vive con el dato</text>
+
+  <!-- relaciones entre entidades -->
+  <line x1="1052" y1="976" x2="1074" y2="976" stroke="#334155" stroke-width="2"/>
+  <text x="1054" y="970" font-size="11" style="fill:#334155">1  *</text>
+  <line x1="1306" y1="976" x2="1328" y2="976" stroke="#334155" stroke-width="2"/>
+  <text x="1308" y="970" font-size="11" style="fill:#334155">*  1</text>
+
+  <text x="800" y="1046" class="s" text-anchor="middle">Mismo total antes y después: SRP no cambia QUÉ hace el sistema, cambia DÓNDE vive cada regla.</text>
+</svg>
