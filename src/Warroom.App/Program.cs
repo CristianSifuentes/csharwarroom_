@@ -150,6 +150,49 @@ namespace HelloWorld
 {
 	public class Program
 	{
+		public class Usuario
+		{
+			public string nombre;
+			public int edad;
+		}
+
+        public interface IntetfaceGenerica<T>
+		{
+			public string hacerAlgo();
+			public int hacerAlgoEntero();
+
+			void Guardar(T entidad);
+			T ObtenerPorId(int id);
+		}
+
+        public abstract class RepositoryUsuario : IntetfaceGenerica<T>
+        {
+            public void Guardar(T entidad)
+            {
+                throw new NotImplementedException();
+            }
+
+            public string hacerAlgo()
+            {
+                throw new NotImplementedException();
+            }
+
+            public int hacerAlgoEntero()
+            {
+                throw new NotImplementedException();
+            }
+
+            public T ObtenerPorId(int id)
+            {
+                throw new NotImplementedException();
+            }
+        }
+
+        public interface InteefaceNoGenerica<T>
+		{
+		     T AlgoNoGenericoEnING();
+		}
+
 		public class Abstraction {
 
 			public Abstraction(){
