@@ -224,7 +224,7 @@ namespace HelloWorld
 			obraArte.nombre="obra1";
 			obraArte.autor = "piccaso";
 
-			Console.WriteLine(obraArte.nombre);
+			Console.WriteLine(obraArte.nombre.ToString());
 
 
 			// Cannot create an instance of the abstract type or interface 'Program.ObraArteAbstracta'.CS0144
@@ -236,7 +236,7 @@ namespace HelloWorld
 			obraArteAbstracta.nombre="obra2";
 			obraArteAbstracta.autor = "garcia marquez";
 
-			Console.WriteLine(obraArteAbstracta.nombre);
+			Console.WriteLine(obraArteAbstracta.nombre.ToString());
 
 
 		
