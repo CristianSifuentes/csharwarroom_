@@ -145,159 +145,161 @@ using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using System.Reflection;
+using System.Security.Cryptography.X509Certificates;
+
+// algo real es aquello que tiene existencia objetiva, 
+// verdarera o ofectiva, independientemente de si lo imaginamos o no
+
+// lo tangible, concreto o comprobable
+// verdarero, autentico, existente, tangible, concreto, veridico
+
+
+
+// algo abstracto es un concepto, idea o cualidad que no tiene existencia fisica ni puede
+// tocarse, y que se entiende reparado mentalmente sus rasgos esenciales de lo material
+
+
 
 namespace HelloWorld
 {
 	public class Program
 	{
-		public class Usuario
+
+        #region Interfaces
+
+        // se distingue por no tener cuerpo fisico ni ubicacion
+		// en el espacio-tiempo, existe como concepto, relacion, regla o estructura que se
+		// comprende mediante el pensamiento
+		public interface AlgoAbstracto
 		{
-			public string nombre;
-			public int edad;
-		}
+			int Inmaterialidad();
+			// no ocupa espacio ni esta hecho de materia o energia
+			
+			int SeparacionDeLosDetalles();
+			// Se construye tomando unicamente lo esenciaal de varios 
+			// casos y dejando fuera lo irrelevante
 
-        public interface IntetfaceGenerica<T>
+			int DependenciaUnSoporte();
+			// para cominicarse opera o necesita una representacion concreta
+			// lenguaje, simbolos, diaramas, codigo o neuronas
+			
+			int ValidezEstructuralLogia();
+			// No se comprueba chocando con ello, sino verificando
+			// su coherencia interna dentro de un sistema de reglas
+
+			int ReutilizacionGeneralidad();
+			// Un mmismo concepto abstracto abstracto puede aplicarse a infinitos
+			// casos particulares sin agotarse ni cambiar de definicion.
+
+		}
+        
+		// acumula todas los contratos de la interface base sin obligacion de implementarlos
+		// pero imponiendo ciertas reglas de diseño, visibilidad y resolucion
+		public interface AlgoAbstractoHijo: AlgoAbstracto
 		{
-			public string hacerAlgo();
-			public int hacerAlgoEntero();
+			// sin implementacion obligatoria, la interfaz derivada no está obligada a 
+			// proporcionar cuerpo o logica para los miembros heredados; esa responsabilidad
+			// reace en la primmera clase o struct no abstracta que implemente la interfaz derivada
 
-			void Guardar(T entidad);
-			T ObtenerPorId(int id);
+			// herencia multiple permitida, a diferencia de las clasess una interfaz puede 
+			// heredar de multiples interfaces separadas por comas.
+
+			// Consistencia de accesibilidad: La interfaz derivada no puede ser mas accesible que sus interfaces base.
+			// por ejemplo, una interfaz public no puede heredar de una interfaz internak
+
+			// Ocultamiento de miembros (new). Si la interfaz hija define un miembro con el mismo nombre
+			// y firma que uno que la interfaz padre, oculta al miembro base. Debes usar la palabra clave new
+			// para indicar que es intencional y evitar advertencias del compilador
+
+		    // Implemenracion por defecto C# 8.0, Si la interfaz base tiene un metodo con implementacion 
+			// por defecto
+			// la interfaz derivada lo hereda tal cual, pero puede sobreescrirlo (usando new o override según la jerarquia)
+			// o redeclararlo como aobstracto para forzar a las clases a implementarlo.
+
+			// sin ciclos de herencia, Una interfaz no puede heredar de si misma, ni directa ni indirectamente a travez de otra interfaz
+
+
 		}
 
-        public abstract class RepositoryUsuario : IntetfaceGenerica<T>
-        {
-            public void Guardar(T entidad)
-            {
-                throw new NotImplementedException();
-            }
-
-            public string hacerAlgo()
-            {
-                throw new NotImplementedException();
-            }
-
-            public int hacerAlgoEntero()
-            {
-                throw new NotImplementedException();
-            }
-
-            public T ObtenerPorId(int id)
-            {
-                throw new NotImplementedException();
-            }
-        }
-
-        public interface InteefaceNoGenerica<T>
+		// Algo abstracto se distingue por no tener cuerpo físico ni ubicación en el espacio-tiempo: 
+		// existe como concepto, relación, regla o estructura que se comprende mediante el pensamiento, 
+		// aunque no pueda tocarse ni medirse directamente con un instrumento físico.
+		public interface AlgoReal
 		{
-		     T AlgoNoGenericoEnING();
+			int Independencia(); // Sigue existiendo aunque no lo estes mirando o
+			// pensando en este momento
+
+			int VerificabilidadIntersubjetiva();
+			// Otras personas pueden observarlo, medirlo o coincidir en su existencia
+			// bajo condiciones parecidad.
+
+			int EfectosConcecuencias();
+			// Interactua con los demas, deja huella y produce resultados 
+			// (no es solo un deseo o una ilusion pasajera)
+
+			int ContinuidadCambio();//Mantiene cierta identidad o estructura base
+			// pero tambien puede transformarse con el tiempo
+
+			int ResistenciaFantasia(); // No cambia a voluntad por capricho mental;
+			// si chocas con ello, responde
+			
+			
 		}
 
-		public class Abstraction {
 
-			public Abstraction(){
+		#endregion
+        
+		#region Clases
+		// Las clases en C#, gobiernan el estado, la memoria en el heap y la cadena de herencia.
+        // cuando algo se va a ejecutar, hay un espacio para ejecutar
+		// stack-> metodico, estricto, ordenado y delgado
+		// LIFO (Last In, First Out)
+		// StackOverFlow
 
-			}
-			public string puenteMethod(int x, int y){
-				return interno( x, y);
-			}
-			private string interno(int x, int y){
-				return $"la multiplicacion {x} y {y}, es {x*y}";
-			}
-		
+		// heap-> desordenado, lento, menos estricto y no tiene ordern
+		// dinamica, no hay reglas, memoria peligorsa, si no hay control de ella, puede 
+		// haber un OutOfMemoryException
+		// Garbache Collector
+
+		public class Clase1
+		{
+			// herencia simple, una clase solo puede heredar de una clase base, 
+			// pero puede implementar muchas interfaces
+
+			// sin ciclos, de herencia, una clase no puede heredar de si misma sin cerrar un ciclo directo o indirecto.
+
+			// Clases abstract, no se puede instanciar con new, pueden mezclar campos, constructores, metodos concretos 
+			// y miembros abstract que la primera subclase no abstracta debe implementar
+
+			// Sellado y estatico, sealed corta la cadena de herencia (y permite ciertas devirtualizaciones al JIT), 
+			// static impide instanciar y restringe el tipo a miembros estaticos.
+
+			// Polimorfismo (virtual, override, new): virtual + override mantienen despacho polimorfico;
+			// new oculta el miembro de la base sin reemplazar su entrada en la tabla virtual (trampa clasica al castear a la clase base)
+
+			// consistencia de accesibilidad; una clase derivada o sus miembros 
+			// expuestos no pueden exigir un nivel de acceso mas permisivo que el tipo base en su firma publica
+			// public no puede exponer un tipo internal sin advertencia/error 
+
+			// Constructores y orden de arranque: los constructores no se heredan; primero corren inicializadores de campos/base y 
+			// luego el cuerpo del constructor derivado.
+
+			// Estado, identidad y liberacion; las clases viven como referencia en el managed/headp comprobacio 
+			// por referencia salvo que sobrescribas igualdad o uses record class; 
+			// Si envuelven recuersos no adminisrtados, deben implementar IDisposable / IAsyncDisposable
 		}
 
-        public class Abstractio2 : Abstraction
-        {
-            public Abstractio2(): base()
-            {
-                
-            }
 
-            public string [] propiedades()
-            {
-                return [];
-            }
-        }
+		#endregion
 		public static void Main(string[] args)
 		{
-			var variable = 1;
-			var variable2 = 2;
-			int variabler = 0;
-		    variabler = variable + variable2;
+			
 
-            int [] array = new int[variabler];
-			Console.WriteLine("Suma {0}:", SumaTripleSinIguales(variable, variable2));
-		    var arrais  = ArrayResultInt(variable, variable2);
-             Abstraction abs = new Abstraction();
-			 
-			foreach(var x in arrais){
-                string xx = x.GetType().ToString();
-               
-               
-                Console.WriteLine(xx);
-				Console.WriteLine(abs.puenteMethod(Random.Shared.Next(), Random.Shared.Next()));
-                
-			}
-
-			//Console.WriteLine("Suma{0}:", variabler);
-			//static int sumaNumeros (int a, int b) => 
-			//      a == b ? (a + b) * 3: a + b;
-
-			// comprobaciones directas en el lenguaje;
-			     // if y comprobaciones logicas
-				 // pattern matching (is)
-				 // Conversion Segura
-				 // NRT, nullable ref
-
-			// Guard Clauses
-			     // en .NET tienes helpers staticos
-				   // ArgumentNullException
-				   // ArgumentOutOfRangeException
-
-			// Validacion declarativa de modelos, DTOs
-                 // Data Annotations 
-				     // System.ComponentModel.DataAnnotations
-					    // [Required]
-						// [Range]
-						// [EmailAdress]
-						    // ValidateDataAnnotations
-							// ValidateOnStart
-						// IValidatableObject
-			// Reglas complejas y librerias
-                  // FluentValidation, muy popular para formatos muy especificos cuando no basta con la entandar
-
-				  // variable suelta o entrada cruda, TryParse / if / Patter matching
 
 
 
 		}
 
-         static bool IsNumeric(object? value)
-        {
 
-
-            int random = Random.Shared.Next();
-            if (value is null) return false;
-
-            return Type.GetTypeCode(value.GetType()) switch
-            {
-                TypeCode.Byte or TypeCode.SByte or
-                TypeCode.Int16 or TypeCode.UInt16 or
-                TypeCode.Int32 or TypeCode.UInt32 or
-                TypeCode.Int64 or TypeCode.UInt64 or
-                TypeCode.Single or TypeCode.Double or
-                TypeCode.Decimal => true, _ => false
-            };
-
-
-           
-        }
-		static int SumaTripleSinIguales(int a, int b) {
-			return a + b;
-		}
-		static int[] ArrayResultInt(int a, int b){
-			return new int[a + b];
-		}
 	}
 }
