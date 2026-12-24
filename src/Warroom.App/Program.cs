@@ -141,7 +141,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
+using System.Reflection;
 
 namespace HelloWorld
 {
@@ -160,6 +163,19 @@ namespace HelloWorld
 			}
 		
 		}
+
+        public class Abstractio2 : Abstraction
+        {
+            public Abstractio2(): base()
+            {
+                
+            }
+
+            public string [] propiedades()
+            {
+                return [];
+            }
+        }
 		public static void Main(string[] args)
 		{
 			var variable = 1;
@@ -173,8 +189,11 @@ namespace HelloWorld
              Abstraction abs = new Abstraction();
 			 
 			foreach(var x in arrais){
-                Console.WriteLine("aqui: ", x.GetType());
-				Console.WriteLine(abs.puenteMethod(1, 1));
+                string xx = x.GetType().ToString();
+               
+               
+                Console.WriteLine(xx);
+				Console.WriteLine(abs.puenteMethod(Random.Shared.Next(), Random.Shared.Next()));
                 
 			}
 
@@ -210,6 +229,27 @@ namespace HelloWorld
 
 
 		}
+
+         static bool IsNumeric(object? value)
+        {
+
+
+            int random = Random.Shared.Next();
+            if (value is null) return false;
+
+            return Type.GetTypeCode(value.GetType()) switch
+            {
+                TypeCode.Byte or TypeCode.SByte or
+                TypeCode.Int16 or TypeCode.UInt16 or
+                TypeCode.Int32 or TypeCode.UInt32 or
+                TypeCode.Int64 or TypeCode.UInt64 or
+                TypeCode.Single or TypeCode.Double or
+                TypeCode.Decimal => true, _ => false
+            };
+
+
+           
+        }
 		static int SumaTripleSinIguales(int a, int b) {
 			return a + b;
 		}
