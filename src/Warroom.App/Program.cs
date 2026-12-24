@@ -1,4 +1,16 @@
-﻿// //Console.WriteLine("Hello, World!");
+using System.Globalization;
+using Warroom.Demos;
+
+// Moneda fija para que $ y separadores se vean igual en cualquier máquina.
+CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("es-MX");
+
+OopDemo.Run();
+SolidDemo.Run();
+
+// ─────────────────────────────────────────────────────────────────────────────
+// PENDIENTE DE MIGRAR A MUSA (siguiente paso): yield, StreamService, PriorityQueue, lambdas.
+// ─────────────────────────────────────────────────────────────────────────────
+// //Console.WriteLine("Hello, World!");
 
 // // IEnumerable es una interfaz que representa 
 // // una secuencia de elementos que puedes recorrer uno por uno.
@@ -124,73 +136,3 @@
 // }
 
 // Console.WriteLine($"add(2, 3) = {Add(2, 3)}");
-
-// Vehicle vehicle = new Vehicle();
-// vehicle.Kilometraje = 100;
-
-List<Vehicle> vehicles = 
-[
-    new Car("Sentra"), 
-    new Moto("Italika")
-];
-
-foreach(var o in vehicles)
-{
-    // POLIMORFISMO: la MISMA llamada da resultados distintos según el tipo real (Car o Moto).
-    // Interpolación $"...{valor}" + formato :N0 (miles con separador, sin decimales).
-    Console.WriteLine($"{o.Describir()} → tarifa 10 días: {o.CalcularTarifa(10):N0}");
-
-    // Pattern matching
-    // Es una caracteristica que permite evaluar si un valor
-    // cumple con un tipo, valor constante, rango, propiedad o estructura especifica
-
-    // [BUG A corregido]
-    //  1) Se pregunta al ELEMENTO (o), no a la lista (vehicles).
-    //  2) Antes: Console.WriteLine("texto: ", valor) → sin {0} el valor se descartaba.
-    //     Ahora con interpolación $ el valor va dentro de { }.
-    if (o is IInsurable asegurable)
-        Console.WriteLine($"   Seguro: {asegurable.CostoSeguro():N0}");
-
-    // La sobrecarga con descuento solo existe en Car → primero pregunto si es Car.
-    if (o is Car car)
-        Console.WriteLine($"   Con 20 % de descuento: {car.CalcularTarifa(10, conDescuento: true):N0}");
-}
-
-// ENCAPSULAMIENTO: Kilometraje solo cambia a través de Recorrer(), que valida.
-var sentra = vehicles[0];
-sentra.Recorrer(120);
-sentra.Recorrer(30);
-Console.WriteLine($"{sentra.Describir()} recorrió {sentra.Kilometraje} km");
-
-// sentra.Kilometraje = 100;   // ❌ no compila: Kilometraje no tiene set
-// sentra.Modelo = "Hackeado"; // ❌ no compila: Modelo tiene private set (antes del BUG 3 sí compilaba en Car)
-
-// La validación de .NET 8+ en acción:
-try
-{
-    sentra.Recorrer(-5);
-}
-catch (ArgumentOutOfRangeException ex)
-{
-    Console.WriteLine($"Error esperado → {ex.GetType().Name}: {ex.ParamName} = {ex.ActualValue}");
-}
-
-
-// clases abstractas -> vehiclel
-// metodos abstractos y metros concreetos
-// abstrato CalcularTarifa
-// metodo concreto Recorrer
-// propiedad virtual Describir
-
-// .NET 8+ , ArgumentException and ArgumentOutOfRangeException
-
-
-// 2 clases, llamada Moto, Card
-// ambas heredan de vehicle, estan obligadas a seguir las reglas semanticas del codigo 
-// Tenemos 1 interz, IInsurable y la unica que esta obligada a imoplementar el contrato o contratos que definamos alli es Card
-
-
-// herencia, modificadores de acceso, poliformismo,  solid
-
-// Interface Segregation
-
