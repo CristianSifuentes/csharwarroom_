@@ -181,12 +181,16 @@ namespace HelloWorld
 			// una propiedad guarda un dato o estado de un objeto, 
 			// mientras que una función es un bloque de código que
 			// ejecuta una acción o calcula un resultado
+
+
 			// The modifier 'override' is not valid for this item.CS0106
 			// public override string Apreciacion = $"{nombre}";  <- con '=' y sin { } es un CAMPO, no una propiedad
+			
 			// A field initializer cannot reference the non-static field, method, or property 'nombre'.CS0236
 			// public override string Apreciacion { get; set; } = $"{nombre}";  <- el inicializador corre UNA vez al crear el objeto, antes de que exista 'nombre'
 			// solución: calcular en el get (se evalúa cada vez que se lee); 'field' (C# 14) guarda lo que se asigne con set
-            public override string Apreciacion { get => $"{nombre}: {field}"; set; } = "se mira";
+
+			public override string Apreciacion { get=> $"{nombre}: {field}"; set;} = "se mira";
 
         }
 		public class Novela: ObraArte
@@ -220,6 +224,8 @@ namespace HelloWorld
 			obraArte.nombre="obra1";
 			obraArte.autor = "piccaso";
 
+			Console.WriteLine(obraArte.nombre);
+
 
 			// Cannot create an instance of the abstract type or interface 'Program.ObraArteAbstracta'.CS0144
 			// aunque ObraArteAbstracta ya implementa Apreciacion, sigue marcada como abstract y no se puede usar con new
@@ -229,6 +235,8 @@ namespace HelloWorld
 			obraArteAbstracta.Apreciacion ="esta bonita";
 			obraArteAbstracta.nombre="obra2";
 			obraArteAbstracta.autor = "garcia marquez";
+
+			Console.WriteLine(obraArteAbstracta.nombre);
 
 
 		
