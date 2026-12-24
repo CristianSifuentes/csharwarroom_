@@ -183,12 +183,15 @@ namespace HelloWorld
 			// ejecuta una acción o calcula un resultado
 			// The modifier 'override' is not valid for this item.CS0106
 			// public override string Apreciacion = $"{nombre}";  <- con '=' y sin { } es un CAMPO, no una propiedad
-            public override string Apreciacion { get; set; } = $"{nombre}";
+			// A field initializer cannot reference the non-static field, method, or property 'nombre'.CS0236
+			// public override string Apreciacion { get; set; } = $"{nombre}";  <- el inicializador corre UNA vez al crear el objeto, antes de que exista 'nombre'
+			// solución: calcular en el get (se evalúa cada vez que se lee); 'field' (C# 14) guarda lo que se asigne con set
+            public override string Apreciacion { get => $"{nombre}: {field}"; set; } = "se mira";
 
         }
 		public class Novela: ObraArte
 		{
-			public override string Apreciacion { get; set; } = $"{nombre}";
+			public override string Apreciacion { get => $"{nombre}: {field}"; set; } = "se lee";
 
         }
 		
