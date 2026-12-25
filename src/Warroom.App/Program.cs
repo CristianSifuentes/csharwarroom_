@@ -54,10 +54,52 @@ namespace HelloWorld
 			// casos particulares sin agotarse ni cambiar de definicion.
 
 		}
-        
-		// acumula todas los contratos de la interface base sin obligacion de implementarlos
-		// pero imponiendo ciertas reglas de diseño, visibilidad y resolucion
-		public interface AlgoAbstractoHijo: AlgoAbstracto
+
+		interface IOtra: AlgoAbstracto, AlgoAbstractoHijo
+		{
+			public string NuevaOtra();
+			// no estoy obligado usar lo definido en el contrado que heredas
+			// puedo usar n interfaces 
+		}
+
+        public class Otraclase : IOtra
+        {
+			// se esta obligado implementar lo que se valla acumulando
+            public int DependenciaUnSoporte()
+            {
+                throw new NotImplementedException();
+            }
+
+            public int Inmaterialidad()
+            {
+                throw new NotImplementedException();
+            }
+
+            public string NuevaOtra()
+            {
+                throw new NotImplementedException();
+            }
+
+            public int ReutilizacionGeneralidad()
+            {
+                throw new NotImplementedException();
+            }
+
+            public int SeparacionDeLosDetalles()
+            {
+                throw new NotImplementedException();
+            }
+
+            public int ValidezEstructuralLogia()
+            {
+                throw new NotImplementedException();
+            }
+        }
+
+
+        // acumula todas los contratos de la interface base sin obligacion de implementarlos
+        // pero imponiendo ciertas reglas de diseño, visibilidad y resolucion
+        public interface AlgoAbstractoHijo: AlgoAbstracto
 		{
 			// sin implementacion obligatoria, la interfaz derivada no está obligada a 
 			// proporcionar cuerpo o logica para los miembros heredados; esa responsabilidad
@@ -240,6 +282,14 @@ namespace HelloWorld
 			obraArteAbstracta.autor = "garcia marquez";
 
 			Console.WriteLine(obraArteAbstracta.nombre.ToString());
+
+			// Em c# no se puede instanciar directamente una Interfaace
+
+			// Inteerfaz
+		    IOtra otra = new Otraclase();
+			otra.NuevaOtra();
+
+
 
 
 		
